@@ -20,4 +20,4 @@ pnpm exec prek run --all-files
 - Pin every action to a commit with its version.
 - Tests never call Slack.
 - The tests run every example of the documentation, and compare its tables of options with the code. Change both in one commit.
-- This repository will be public. Leave internal names, private repositories, customers and session links out of code, commits and pull requests.
+- Everything here is public. Leave internal names, private repositories, customers and session links out of code, commits and pull requests.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Look in all commits for secrets that still work: TruffleHog signs in with each one it finds.
 # The step output `verified` has their count, and LOCATIONS_FILE gets one line for each one with its
-# detector, file, line and commit. That file is for Slack only, because the log becomes public.
+# detector, file, line and commit. That file is for Slack only, because the log is public.
 # Exit codes: 0 none, 1 a working secret, 2 the scan did not complete.
 set -euo pipefail
 
