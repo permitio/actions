@@ -11,6 +11,8 @@ import { Shape } from '#slack-notify/shape';
 type Files = Readonly<Record<string, string | { readonly why: string }>>;
 
 const PLACE = 'Demo: src/app.ts, line 7, commit 0123456789ab';
+const NO_COUNT =
+  'The scan gave no count of verified secrets, so it is not known whether one still works';
 const REVOKE =
   'Revoke each one where it was issued: removing it from the code does not, as it stays in the ' +
   'history.';
@@ -180,21 +182,19 @@ describe('verified-secrets', () => {
     assert.equal(build({}, options, scanJob('failure', { verified: '0' })).kind, 'nothing');
   });
 
-  it('says for the log that a scan without a count has no result', () => {
+  it('says that a scan without a count and a place has no result', () => {
     const options = { count: '{needs.scan.outputs.verified}', 'new-file': 'fresh' };
-    const gap = 'The scan gave neither a count nor a place of a secret, so its result is not known';
-    for (const verified of ['', ' ']) {
-      const needs = scanJob('failure', { verified });
-      for (const files of [{}, { places: '\n' }]) {
-        const message = build(files, options, needs);
-        assert.equal(message.kind, 'nothing');
-        assert.deepEqual(message.gaps, [gap]);
-      }
-      assert.equal(build({ places: PLACE }, options, needs).kind, 'post');
-      assert.equal(build({ fresh: PLACE }, options, needs).kind, 'post');
+    const needs = scanJob('failure', { verified: ' ' });
+    for (const message of [build({}), build({ places: '\n' }, options, needs)]) {
+      assert.equal(message.kind, 'nothing');
+      assert.deepEqual(message.gaps, [NO_COUNT]);
     }
+    const fresh = build({ fresh: PLACE }, options, needs);
+    assert.ok(fresh.kind === 'post');
+    assert.deepEqual([fresh.complete, fresh.gaps], [false, [NO_COUNT]]);
+    assert.ok(sections(compose(fresh.content)).includes(`:x: ${NO_COUNT}.`));
     assert.deepEqual(build({}, options, scanJob('success', { verified: '0' })).gaps, []);
-    assert.deepEqual(build({}).gaps, []);
+    post({ places: PLACE });
   });
 
   it('refuses a count that is not a number when no place is named', () => {
@@ -240,7 +240,7 @@ describe('verified-secrets', () => {
 
     it('posts them without a verified secret too', () => {
       const [opening, ...lists] = sections(
-        post({ fresh: `${FRESH}\n${FRESH}` }, { 'new-file': 'fresh' }),
+        post({ fresh: `${FRESH}\n${FRESH}` }, { 'new-file': 'fresh', count: '0' }),
       );
       assert.match(opening ?? '', /^\*gitleaks has 2 new findings in the history\.\* Check each/u);
       assert.equal(lists.length, 1);

@@ -4,7 +4,6 @@ import {
   COMMON_KEYS,
   optional,
   optionalText,
-  readCount,
   readCountOrBlank,
   readFooter,
   readMentions,
@@ -110,20 +109,20 @@ function readVerified(config: Shape, message: MessageContext): readonly string[]
         .filter((place) => place !== null);
 }
 
-/** Without a place of a verified secret, the count has to say that there is none. */
-function checkCount(config: Shape, scope: Scope): void {
-  if ((readCount(scope, config, 'count') ?? 0) > 0) {
+/**
+ * What is not known when no place of a verified secret is named: only a count of 0 says that there
+ * is none. A scan that stopped, or was skipped, gives no count.
+ */
+function gapsOf(config: Shape, scope: Scope): readonly string[] {
+  const count = readCountOrBlank(scope, config, 'count');
+  if (count !== null && count > 0) {
     throw new InputError(
       `The scan counted verified secrets, but the file of ${config.path}.file names none.`,
     );
   }
-}
-
-/** A scan that stopped, or was skipped, gives no count. It has no place to post. */
-function gapsOf(config: Shape, scope: Scope): readonly string[] {
-  return config.maybe('count') === null || readCountOrBlank(scope, config, 'count') !== null
-    ? []
-    : ['The scan gave neither a count nor a place of a secret, so its result is not known'];
+  return count === null
+    ? ['The scan gave no count of verified secrets, so it is not known whether one still works']
+    : [];
 }
 
 function list(title: string, places: readonly string[]): List {
@@ -145,14 +144,12 @@ export const verifiedSecrets: BuildMessage = (config, message) => {
   const { scope } = message;
   const verified = readVerified(config, message);
   const fresh = readPlaces(config, message, 'new-file');
-  if (verified.length === 0) {
-    checkCount(config, scope);
-  }
+  const gaps = verified.length === 0 ? gapsOf(config, scope) : [];
   if (verified.length + fresh.length === 0) {
     return {
       kind: 'nothing',
       why: 'The scan names no place of a secret, so nothing is posted.',
-      gaps: gapsOf(config, scope),
+      gaps,
     };
   }
   const secrets = plural(verified.length, 'secret that still works', 'secrets that still work');
@@ -181,6 +178,7 @@ export const verifiedSecrets: BuildMessage = (config, message) => {
     opening: [
       said.map(({ found, advice }) => `*${found}.* ${advice}`).join('\n') +
         readMentions(scope, config, 'alert'),
+      ...gaps.map((gap) => `:x: ${gap}.`),
     ],
     lists: [
       list(onlyVerified ? '' : '*Verified secrets*', verified),
@@ -196,7 +194,8 @@ export const verifiedSecrets: BuildMessage = (config, message) => {
       markdown: toMarkdown(optionalText(scope, config, 'when-not-posted') ?? ''),
     },
     level: 'alert',
-    complete: true,
+    complete: gaps.length === 0,
+    gaps,
     content,
     preview: withoutPlaces(content),
   };

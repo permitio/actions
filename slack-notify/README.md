@@ -335,23 +335,27 @@ Where the secrets are that a scanner signed in with, so that somebody can revoke
 | ----------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `file`            | required                     | The path of the file with the places                                                                          |
 | `format`          | `lines`                      | `lines` has one place on each line. `trufflehog` has what `trufflehog git … --results=verified --json` prints |
-| `count`           |                              | How many secrets the scan verified. Always set it                                                             |
+| `count`           |                              | How many secrets the scan verified. Always set it: only a 0 says that there is none                           |
 | `new-file`        |                              | A file with the places of new findings that nobody verified, such as those of gitleaks, one on each line      |
 | `when-new`        | to check and revoke each one | What to do about them                                                                                         |
 | `when-not-posted` |                              | A text for the log and the job summary of a run without a webhook                                             |
 
-- Without `count`, a missing file looks like a scan that found nothing. With it, a count above 0 without a place is an error, and the action posts that there is no result.
-- A scan that stopped before it counted posts nothing here. The run gets a warning, and the output `complete` is `false`. The [`trufflehog`](docs/parts.md#trufflehog) part of a `security-scan` tells the channel of it.
+- A count above 0 without a place in `file` is an error, and the action posts that there is no result.
+- Without a count and without a place in `file`, as after a scan that stopped, nobody knows whether a secret still works. The run gets a warning, and the output `complete` is `false`. The [`trufflehog`](docs/parts.md#trufflehog) part of a `security-scan` tells the channel of it.
 - Of the JSON of TruffleHog the action reads only the detector, the file, the line and the commit. It refuses any other raw output of a scanner, because that can hold the secrets.
 - The message shows the first 20 places of a file.
 
 ```yaml
+- uses: actions/checkout@<commit> # v7.0.1
+  with:
+    fetch-depth: 0
 - id: scan
   run: |
     trufflehog git "file://$PWD" --results=verified --json --no-update --fail-on-scan-errors \
       >"$RUNNER_TEMP/secrets.json"
     echo "verified=$(jq -s length "$RUNNER_TEMP/secrets.json")" >>"$GITHUB_OUTPUT"
-- uses: permitio/actions/slack-notify@<commit> # v1.0.0
+- if: always()
+  uses: permitio/actions/slack-notify@<commit> # v1.0.0
   with:
     webhook-url: ${{ secrets.SECURITY_SLACK_WEBHOOK_URL }}
     message: verified-secrets
