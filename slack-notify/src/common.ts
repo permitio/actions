@@ -2,17 +2,20 @@
 import type { Block } from '#slack-notify/blocks';
 import { InputError } from '#slack-notify/errors';
 import { format, withoutBold } from '#slack-notify/format';
+import { linkTo } from '#slack-notify/links';
 import { type Field, type Level, LEVELS, type List } from '#slack-notify/message';
 import { isPerson } from '#slack-notify/person';
-import { footer, JOB_RESULTS } from '#slack-notify/run';
+import { closingLine, footer, JOB_RESULTS } from '#slack-notify/run';
 import { plain, type Scope } from '#slack-notify/scope';
 import type { Shape } from '#slack-notify/shape';
-import { escapeMrkdwn } from '#slack-notify/text';
+import { codeSpan, escapeMrkdwn, urlPart } from '#slack-notify/text';
 
-export const COMMON_KEYS = ['branch', 'commit', 'mentions'] as const;
+export const COMMON_KEYS = ['branch', 'commit', 'mentions', 'repository'] as const;
 
 const EMOJI = /^:[a-z0-9_+-]{1,60}:$/u;
 const COMMIT = /^[0-9a-f]{40}$/u;
+/** `owner/name`, without the names `.` and `..`, which would lead to another page. */
+const REPOSITORY = /^[\w-]{1,100}\/(?!\.{1,2}$)[\w.-]{1,100}$/u;
 const DEFAULT_MAX_ITEMS = 10;
 const PLACE_MAX_CHARS = 200;
 
@@ -54,17 +57,30 @@ export function readCountOrBlank(scope: Scope, config: Shape, key: string): numb
   return count;
 }
 
-/** What the message is about: `octo/example (main)`, with the ref of the `branch` option. */
+/** The `repository` option, or null when the message is about the repository of the run. */
+function readRepository(scope: Scope, config: Shape): string | null {
+  const repository = optional(scope, config, 'repository');
+  if (repository !== null && !REPOSITORY.test(repository)) {
+    throw new InputError(`${config.path}.repository is not in the form owner/name.`);
+  }
+  return repository;
+}
+
+/**
+ * What the message is about: `octo/example (main)`, with the options `repository` and `branch`.
+ * The ref of the run says nothing about another repository, so it is left out there.
+ */
 export function readPlace(
   scope: Scope,
   config: Shape,
 ): { readonly text: string; readonly mrkdwn: string } {
-  const { repo, ref: own } = scope.run;
-  const ref = optional(scope, config, 'branch') ?? own;
-  return {
-    text: `${repo} (${ref})`,
-    mrkdwn: `${escapeMrkdwn(repo, PLACE_MAX_CHARS)} (${escapeMrkdwn(ref, PLACE_MAX_CHARS)})`,
-  };
+  const other = readRepository(scope, config);
+  const repo = other ?? scope.run.repo;
+  const ref = optional(scope, config, 'branch') ?? (other === null ? scope.run.ref : null);
+  const inRepo = escapeMrkdwn(repo, PLACE_MAX_CHARS);
+  return ref === null
+    ? { text: repo, mrkdwn: inRepo }
+    : { text: `${repo} (${ref})`, mrkdwn: `${inRepo} (${escapeMrkdwn(ref, PLACE_MAX_CHARS)})` };
 }
 
 /** Whether a person started the run, and so waits for its result. */
@@ -81,13 +97,30 @@ export function postsClean(scope: Scope, config: Shape, usual: string): boolean 
   return post === 'always' || (post === 'manual' && isManual(scope));
 }
 
-/** The last line. `branch` and `commit` are for a run that is about another ref than its own. */
+/**
+ * The last line. `branch` and `commit` are for a run that is about another ref than its own, and
+ * `repository` for one that is about another repository, where it links both.
+ */
 export function readFooter(scope: Scope, config: Shape): Block {
   const { run } = scope;
+  const repository = readRepository(scope, config);
   const branch = optional(scope, config, 'branch');
-  const sha = optional(scope, config, 'commit') ?? run.sha;
+  const commit = optional(scope, config, 'commit');
+  const sha = commit ?? run.sha;
   if (!COMMIT.test(sha)) {
     throw new InputError(`${config.path}.commit is not the full ID of a commit.`);
+  }
+  if (repository !== null) {
+    if (commit === null) {
+      throw new InputError(`${config.path}.repository needs the commit option too.`);
+    }
+    const repoUrl = `${run.serverUrl}/${repository}`;
+    return closingLine(
+      branch === null
+        ? null
+        : `Branch ${linkTo(`${repoUrl}/tree/${urlPart(branch)}`, codeSpan(branch))}`,
+      { runUrl: run.runUrl, sha, commitUrl: `${repoUrl}/commit/${sha}` },
+    );
   }
   return footer({
     ...run,

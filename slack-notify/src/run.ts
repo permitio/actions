@@ -13,17 +13,29 @@ export interface RunContext {
   readonly sha: string;
   readonly runUrl: string;
   readonly commitUrl: string;
+  /** `https://github.com`. */
+  readonly serverUrl: string;
   /** `https://github.com/owner/name`. */
   readonly repoUrl: string;
 }
 
-/** The branch or tag, the commit and the run, as the closing line of every message. */
-export function footer(run: RunContext): Block {
+/** The closing line of every message. `ref` is mrkdwn, or null when there is no ref to name. */
+export function closingLine(
+  ref: string | null,
+  { commitUrl, runUrl, sha }: Pick<RunContext, 'commitUrl' | 'runUrl' | 'sha'>,
+): Block {
   return context(
-    `${run.refType === 'tag' ? 'Tag' : 'Branch'} ${codeSpan(run.ref)} · ` +
-      `Commit <${run.commitUrl}|${run.sha.slice(0, 7)}> · ` +
-      `<${run.runUrl}|View the run>`,
+    [
+      ...(ref === null ? [] : [ref]),
+      `Commit <${commitUrl}|${sha.slice(0, 7)}>`,
+      `<${runUrl}|View the run>`,
+    ].join(' · '),
   );
+}
+
+/** The branch or tag, the commit and the run, as the closing line of a message about the run. */
+export function footer(run: RunContext): Block {
+  return closingLine(`${run.refType === 'tag' ? 'Tag' : 'Branch'} ${codeSpan(run.ref)}`, run);
 }
 
 export type Env = Readonly<Record<string, string | undefined>>;
@@ -75,12 +87,14 @@ export function runContext(env: Env): RunContext {
   const runId = matching(env, 'GITHUB_RUN_ID', /^\d+$/u);
   const sha = matching(env, 'GITHUB_SHA', /^[0-9a-f]{40}$/u);
   const ref = required(env, 'GITHUB_REF_NAME');
-  const repoUrl = `${server.replace(/\/+$/u, '')}/${repo}`;
+  const serverUrl = server.replace(/\/+$/u, '');
+  const repoUrl = `${serverUrl}/${repo}`;
   return {
     repo,
     ref,
     refType: env['GITHUB_REF_TYPE'] === 'tag' ? 'tag' : 'branch',
     sha,
+    serverUrl,
     repoUrl,
     runUrl: `${repoUrl}/actions/runs/${runId}`,
     commitUrl: `${repoUrl}/commit/${sha}`,

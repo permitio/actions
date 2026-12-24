@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { context } from '#slack-notify/blocks';
 import {
   optional,
   optionalText,
@@ -10,6 +11,7 @@ import {
   readLevel,
   readLists,
   readMentions,
+  readPlace,
 } from '#slack-notify/common';
 import { InputError, ShapeError } from '#slack-notify/errors';
 import { footer } from '#slack-notify/run';
@@ -73,6 +75,102 @@ test('a commit that is not a full ID is refused', () => {
       new InputError('config.commit is not the full ID of a commit.'),
     );
   }
+});
+
+const RUN_LINK = '<https://github.com/octo/example/actions/runs/42|View the run>';
+const APP_COMMIT = `Commit <https://github.com/octo/app/commit/${OTHER_SHA}|fedcba9>`;
+
+/** The last line of a message about a branch of octo/app. */
+function appFooter(branch: string): string {
+  const options = { repository: 'octo/app', branch, commit: OTHER_SHA };
+  return JSON.stringify(readFooter(scope, config(options)));
+}
+
+test('the footer can be about another repository, and still links the run', () => {
+  const other = { repository: 'octo/{env.NAME}', branch: '{env.BRANCH}', commit: '{env.SHA}' };
+  const values = { NAME: 'app', BRANCH: 'release/1', SHA: OTHER_SHA };
+  const branch = 'Branch <https://github.com/octo/app/tree/release%2F1|`release/1`>';
+  assert.deepEqual(
+    readFooter(scopeOf({ env: values }), config(other)),
+    context(`${branch} · ${APP_COMMIT} · ${RUN_LINK}`),
+  );
+  const server = scopeOf({ env: { ...values, GITHUB_SERVER_URL: 'https://github.example/' } });
+  const text = JSON.stringify(readFooter(server, config(other)));
+  assert.ok(text.includes('<https://github.example/octo/app/tree/release%2F1|'), text);
+  assert.ok(text.includes(`<https://github.example/octo/app/commit/${OTHER_SHA}|`), text);
+  assert.ok(text.includes('<https://github.example/octo/example/actions/runs/42|'), text);
+});
+
+test('the branch or the tag of the run is not one of another repository', () => {
+  const other = config({ repository: 'octo/app', branch: '{env.BLANK}', commit: OTHER_SHA });
+  const tag = { ...scope, run: { ...RUN, ref: 'v1.2.3', refType: 'tag' as const } };
+  for (const given of [scope, tag]) {
+    assert.deepEqual(readFooter(given, other), context(`${APP_COMMIT} · ${RUN_LINK}`));
+    assert.deepEqual(readPlace(given, other), { text: 'octo/app', mrkdwn: 'octo/app' });
+  }
+});
+
+test('a blank repository is that of the run', () => {
+  const blank = { repository: '{env.BLANK}', branch: 'next', commit: OTHER_SHA };
+  const { repository: _, ...without } = blank;
+  assert.deepEqual(readFooter(scope, config(blank)), readFooter(scope, config(without)));
+  assert.deepEqual(readFooter(scope, config({ repository: '{env.BLANK}' })), footer(RUN));
+  assert.deepEqual(readPlace(scope, config(blank)), readPlace(scope, config(without)));
+});
+
+test('a repository that is not owner/name is refused', () => {
+  for (const repository of [
+    'app',
+    'octo/',
+    '/app',
+    'octo/app/tree',
+    'https://github.com/octo/app',
+    'octo/..',
+    'octo/.',
+    '../app',
+    'octo/a b',
+    'octo/app\nx',
+    'octo/a|b',
+    'octo/<!channel>',
+    `octo/${'a'.repeat(101)}`,
+  ]) {
+    const other = config({ repository, commit: OTHER_SHA });
+    const error = new InputError('config.repository is not in the form owner/name.');
+    assert.throws(() => readFooter(scope, other), error, repository);
+    assert.throws(() => readPlace(scope, other), error, repository);
+  }
+  for (const repository of ['octo/app', 'octo-1/my_app.js', 'octo_corp/.github', 'o/..a']) {
+    assert.equal(readPlace(scope, config({ repository, commit: OTHER_SHA })).text, repository);
+  }
+});
+
+test('a repository needs the commit, because that of the run is not in it', () => {
+  for (const commit of [undefined, '', '{env.BLANK}']) {
+    assert.throws(
+      () => readFooter(scope, config({ repository: 'octo/app', branch: 'main', commit })),
+      new InputError('config.repository needs the commit option too.'),
+    );
+  }
+});
+
+test('a branch of another repository can neither ping nor lead somewhere else', () => {
+  const hostile = appFooter('../../../x/y?a=<!channel>|@here`');
+  const url =
+    'https://github.com/octo/app/tree/..%2F..%2F..%2Fx%2Fy%3Fa%3D%3C!channel%3E%7C%40here%60';
+  const label = '../../../x/y?a=&lt;!channel&gt;\u2502@\u200Bhere’';
+  assert.ok(hostile.includes(`Branch <${url}|\`${label}\`> · Commit`), hostile);
+  const long = appFooter('a'.repeat(600));
+  assert.ok(long.includes(`Branch \`${'a'.repeat(100)}…\` · Commit`), long);
+});
+
+test('the place is the repository that the message is about, with its branch', () => {
+  assert.equal(readPlace(scope, config({})).text, 'octo/example (main)');
+  assert.equal(readPlace(scope, config({ branch: 'next' })).text, 'octo/example (next)');
+  const other = config({ repository: 'octo/my_app_', branch: 'a_b_', commit: OTHER_SHA });
+  assert.deepEqual(readPlace(scope, other), {
+    text: 'octo/my_app_ (a_b_)',
+    mrkdwn: 'octo/my_app\uFF3F (a_b\uFF3F)',
+  });
 });
 
 test('only an alert pings people', () => {

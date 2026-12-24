@@ -64,11 +64,14 @@ A quiet run is a clean one: a missing report, a job that was canceled or a count
 
 ### Options of every message
 
-| Option     |                                                                                                             |
-| ---------- | ----------------------------------------------------------------------------------------------------------- |
-| `mentions` | The IDs of the Slack users to ping, such as `U0123ABCD`, with spaces or commas between. Only an alert pings |
-| `branch`   | The branch to name in place of the run's own ref, for a run of a tag or of another branch                   |
-| `commit`   | The full ID of the commit to link in the last line, when the run is about another one than its own          |
+| Option       |                                                                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mentions`   | The IDs of the Slack users to ping, such as `U0123ABCD`, with spaces or commas between. Only an alert pings                                          |
+| `branch`     | The branch to name in place of the run's own ref, for a run of a tag or of another branch                                                            |
+| `commit`     | The full ID of the commit to link in the last line, when the run is about another one than its own                                                   |
+| `repository` | The repository of `branch` and `commit` as `owner/name`, when it is another one than that of the run. It needs `commit`, and a blank one is an error |
+
+With `repository`, the last line links the commit and the branch in that repository, and "View the run" still links the run. Without `branch` it names no branch, because the run's own ref is not one of that repository. A message that says which repository it is about, such as [`checks`](#checks), names this one.
 
 ### `notice`
 
