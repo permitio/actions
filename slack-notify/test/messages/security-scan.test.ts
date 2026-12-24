@@ -530,6 +530,7 @@ describe('accepted findings', () => {
       const files = content === undefined ? {} : { 'accept.json': content };
       const message = scan([HIGH], { accept: 'accept.json' }, { files });
       assert.equal(message.complete, false);
+      assert.deepEqual(message.gaps, ['The accept list cannot be read']);
       assert.equal(scan([], { accept: 'accept.json' }, { files }).level, 'alert');
       assert.equal(
         phrasesOf(message),

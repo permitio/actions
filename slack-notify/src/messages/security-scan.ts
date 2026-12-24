@@ -10,7 +10,7 @@ import {
 import { joinPhrases, levelOf, type PartType } from '#slack-notify/part';
 import { fieldGroups, readParts, type ShownPart } from '#slack-notify/part-fields';
 import { inForce, readAcceptList, reportAcceptList } from '#slack-notify/scan/accept-list';
-import { gapsOf, isComplete, otherJobs } from '#slack-notify/scan/gaps';
+import { gapsOf, otherJobs } from '#slack-notify/scan/gaps';
 import {
   cleanText,
   findingLists,
@@ -83,7 +83,10 @@ function build(
   const judged = judgeAll(problems, inForce(accept, scope.now), rules);
   const parts = unsettled.map((part) => settle(part, judged, rules));
   const others = otherJobs(config, scope.needs);
-  const complete = isComplete(parts) && others.length === 0;
+  const gaps = [
+    ...gapsOf(parts, others),
+    ...(accept.problem === null ? [] : ['The accept list cannot be read']),
+  ];
   const accepted = reportAcceptList(accept, problems, {
     accepted: rules.accepted,
     scannedAll: hasEveryScan(unsettled) && others.length === 0,
@@ -123,8 +126,8 @@ function build(
     kind: 'post',
     what: 'the result of the security scan',
     level,
-    complete: complete && accept.problem === null,
-    gaps: gapsOf(parts, others),
+    complete: gaps.length === 0,
+    gaps,
     content: {
       header: opening.header === null ? null : `${emoji}${opening.header}`,
       text: `${emoji}${opening.text}`,
