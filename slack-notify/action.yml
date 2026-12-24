@@ -1,0 +1,54 @@
+name: Notify Slack
+description: Posts the result of a workflow to Slack, such as a security scan, a release or a failed check
+author: Permit.io
+
+inputs:
+  webhook-url:
+    description: The incoming webhook of the Slack channel, from a secret. It decides who gets the message.
+    default: ''
+  message:
+    description: What to post. One of notice, checks, release, sweep, security-scan and verified-secrets.
+    required: true
+  config:
+    description: The message as JSON. The README describes the options of each message.
+    default: ''
+  config-file:
+    description: A file with the same JSON and placeholders, in place of config, for a message that a script writes.
+    default: ''
+  needs:
+    description: The jobs that a message names, as toJSON(needs) gives them
+    default: ''
+  steps:
+    description: The steps that a message names, as toJSON(steps) gives them
+    default: ''
+  if-no-webhook:
+    description: >-
+      What to do without a webhook-url. With error the step fails, with warn it only warns. In a fork
+      and for the event pull_request, where secrets can be missing, it is always a notice.
+    default: error
+  job-summary:
+    description: >-
+      Set to true to write the result of a security scan to the job summary too, with the findings of
+      its public parts only.
+    default: 'false'
+  dry-run:
+    description: Set to true to build and check the message without posting it.
+    default: 'false'
+
+outputs:
+  outcome:
+    description: posted, nothing (there was nothing to report), not-configured, dry-run or failed
+  level:
+    description: alert, notice or ok
+  complete:
+    description: false when a scan, a check or a sweep gave no full result
+  payload:
+    description: The message as Slack gets it, with all its findings, only of a dry run
+
+runs:
+  using: node24
+  main: src/main.ts
+
+branding:
+  icon: bell
+  color: purple

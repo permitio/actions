@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  hooks:
+    name: Run the hooks and the tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - run: .github/scripts/install-pnpm.sh
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      # With a token, zizmor also checks the pinned commits against GitHub.
+      - run: pnpm exec prek run --all-files --show-diff-on-failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  runtime:
+    name: Test on the runtime of the action
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      # Nothing is installed, because the action runs without packages.
+      - run: node --test 'slack-notify/test/**/*.test.ts'
+
+  action:
+    name: Run the action in a workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Without a checkout, as the action must not depend on one.
+      - id: dry-run
+        uses: $/slack-notify
+        with:
+          message: notice
+          dry-run: true
+          config: |
+            {"level": "ok", "title": "Checks", "text": "*{github.workflow}* ran on `{github.ref_name}`."}
+      - id: no-webhook
+        uses: $/slack-notify
+        with:
+          message: notice
+          if-no-webhook: warn
+          config: |
+            {"text": "Nobody gets this."}
+      - id: broken
+        continue-on-error: true
+        uses: $/slack-notify
+        with:
+          message: notice
+          dry-run: true
+          config: |
+            {"text": "The job is {needs.missing.result}."}
+      - name: Check what each step did
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          jq -e '
+            (.["dry-run"] | .outcome == "success" and .outputs.outcome == "dry-run"
+              and .outputs.level == "ok" and .outputs.complete == "true"
+              and (.outputs.payload | fromjson | .blocks[0].type == "header"))
+            and (.["no-webhook"] | .outcome == "success" and .outputs.outcome == "not-configured")
+            and (.broken | .outcome == "failure" and .outputs.level == "alert"
+              and .outputs.complete == "false")
+          ' <<<"$STEPS"
+
+  secrets:
+    name: Scan the commits for secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: .github/scripts/install-scanner.sh gitleaks
+      - run: .github/scripts/scan-commits.sh
+        env:
+          SCAN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SCAN_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+
+  dependencies:
+    name: Audit the development tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - run: .github/scripts/install-pnpm.sh
+      - run: pnpm audit --audit-level=moderate
+
+  gate:
+    name: CI
+    needs: [hooks, runtime, action, secrets, dependencies]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every job to pass
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: jq -e 'length > 0 and all(.[]; .result == "success")' <<<"$JOBS"
+
+  alert:
+    name: Tell Slack that main is broken
+    needs: [hooks, runtime, action, secrets, dependencies, gate]
+    if: always() && github.event_name == 'push' && needs.gate.result != 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - id: post
+        uses: $/slack-notify
+        with:
+          webhook-url: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          message: checks
+          needs: ${{ toJSON(needs) }}
+          config: |
+            {
+              "title": "CI",
+              "jobs": ["hooks", "runtime", "action", "secrets", "dependencies"],
+              "when-failed": "Do not release from `main` until this is fixed."
+            }
+      # The action reports its own problems. This is for a run in which it did not start.
+      - name: Post that there is no result
+        if: always() && steps.post.outputs.outcome == ''
+        env:
+          WEBHOOK: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          text=":rotating_light: $GITHUB_REPOSITORY: CI did not pass on main."
+          jq -n --arg text "$text <$RUN|View the run>" '{text: $text}' |
+            curl --fail --silent --show-error --proto '=https' --max-time 10 --retry 2 \
+              --header 'Content-Type: application/json' --data-binary @- \
+              --config <(printf 'url = "%s"\n' "$WEBHOOK") >/dev/null

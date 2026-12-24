@@ -1,0 +1,3 @@
+[files]
+# The lockfile is generated.
+extend-exclude = ["pnpm-lock.yaml"]
