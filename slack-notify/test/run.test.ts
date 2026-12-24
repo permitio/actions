@@ -11,6 +11,7 @@ test('the run comes from the variables of the runner', () => {
     ref: 'main',
     refType: 'branch',
     sha: SHA,
+    serverUrl: 'https://github.example',
     repoUrl: 'https://github.example/octo/example',
     runUrl: 'https://github.example/octo/example/actions/runs/42',
     commitUrl: `https://github.example/octo/example/commit/${SHA}`,

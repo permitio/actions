@@ -41,7 +41,7 @@ An unknown key is an error. So is an entry without a last day: nothing is accept
 `accept` has the entries, or the path of a JSON file with them:
 
 ```yaml
-- uses: permitio/actions/slack-notify@<commit> # v1.0.0
+- uses: permitio/actions/slack-notify@<commit> # v1.1.0
   with:
     webhook-url: ${{ secrets.SECURITY_SLACK_WEBHOOK_URL }}
     message: security-scan
