@@ -200,10 +200,14 @@ function whyFailed(jobs: readonly Job[]): string {
     .join('; ');
 }
 
-/** What the caller says about the first job that stopped the release, or about any failure. */
-function whenFailed({ scope, config, jobs }: Context): string | null {
-  const stopped = stoppedJobs(jobs);
-  const cause = stopped.find(({ advisory }) => !advisory) ?? stopped[0];
+/**
+ * What the caller says about the first job that stopped the release, or about any failure. The
+ * words of a job that did not run count only for a version that is out, which it did not check.
+ */
+function whenFailed({ scope, config, jobs, publishing }: Context): string | null {
+  const skipped = publishing === 'success' ? jobs.filter(({ result }) => result === 'skipped') : [];
+  const causes = [...stoppedJobs(jobs), ...skipped];
+  const cause = causes.find(({ advisory }) => !advisory) ?? causes[0];
   const options = cause?.options ?? null;
   return (
     (options === null ? null : optionalText(scope, options, 'when-failed')) ??
