@@ -1,0 +1,2532 @@
+{
+  "event": {
+    "release": {
+      "tag_name": "v1.2.3",
+      "name": "v1.2.3",
+      "html_url": "https://github.com/octo/example/releases/tag/v1.2.3",
+      "prerelease": false
+    },
+    "repository": {
+      "default_branch": "main"
+    }
+  },
+  "runs": [
+    {
+      "name": "slack-notify/README.md:5 as notice, passed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"alert\",\"title\":\"{github.repository}: the nightly build failed\",\"text\":\"Read the log and start it again.\"}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: octo/example: the nightly build failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: the nightly build failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Read the log and start it again.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:5 as notice, failed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"alert\",\"title\":\"{github.repository}: the nightly build failed\",\"text\":\"Read the log and start it again.\"}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: octo/example: the nightly build failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: the nightly build failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Read the log and start it again.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:87 as notice, passed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.deploy.result}\",\"title\":\"The deployment of web {needs.deploy.ended}\",\"text\":\"`{github.ref_name}`, started by {github.actor}\",\"fields\":[{\"title\":\"Image\",\"text\":\"`{needs.deploy.outputs.image}`\"},{\"title\":\"Page\",\"text\":\"[web.example.com](https://web.example.com)\"}]}",
+        "needs": "{\"deploy\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"image\":\"web:1.2.3\"}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: The deployment of web passed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":white_check_mark: The deployment of web passed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main`, started by octocat\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Image*\\n`web:1.2.3`\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Page*\\n<https://web.example.com/|web.example.com>\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:87 as notice, failed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.deploy.result}\",\"title\":\"The deployment of web {needs.deploy.ended}\",\"text\":\"`{github.ref_name}`, started by {github.actor}\",\"fields\":[{\"title\":\"Image\",\"text\":\"`{needs.deploy.outputs.image}`\"},{\"title\":\"Page\",\"text\":\"[web.example.com](https://web.example.com)\"}]}",
+        "needs": "{\"deploy\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: The deployment of web failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: The deployment of web failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main`, started by octocat\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Page*\\n<https://web.example.com/|web.example.com>\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:122 as checks, passed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"parts\":[{\"type\":\"check\",\"title\":\"Database schema\",\"job\":\"schema\",\"result\":\"{needs.schema.outputs.result}\",\"found\":\"The schema is not the one that the migrations make\",\"when-found\":\"Run `make migration` and commit the file that it writes.\"}],\"when-failed\":\"Do not release from `main` until this is fixed.\"}",
+        "needs": "{\"lint\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}},\"test\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}},\"schema\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"result\":\"success\"}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["Every check passed, so there is nothing to post."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:122 as checks, failed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"parts\":[{\"type\":\"check\",\"title\":\"Database schema\",\"job\":\"schema\",\"result\":\"{needs.schema.outputs.result}\",\"found\":\"The schema is not the one that the migrations make\",\"when-found\":\"Run `make migration` and commit the file that it writes.\"}],\"when-failed\":\"Do not release from `main` until this is fixed.\"}",
+        "needs": "{\"lint\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"test\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"schema\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: CI did not complete in octo/example (main): Database schema gave no result; `lint` failed; `test` failed; `schema` failed. Without a full result this is not a clean one: the run's log says why.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: CI did not complete: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*CI did not complete* in octo/example (main): Database schema gave no result; `lint` failed; `test` failed; `schema` failed. Without a full result this is not a clean one: the run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Database schema*\\n:x: No result: the check gave none. The schema job failed.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Do not release from `main` until this is fixed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:186 as release, passed",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo/v/{release.version})\",\"publish-job\":\"publish\",\"npm-tag\":\"{needs.publish.outputs.npm-tag}\",\"jobs\":[{\"job\":\"docs\",\"title\":\"The documentation\",\"advisory\":true}],\"fields\":[{\"title\":\"Install\",\"text\":\"`npm install demo@{release.version}`\"}],\"when-failed\":\"Start the failed jobs again.\"}",
+        "needs": "{\"test\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}},\"publish\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"npm-tag\":\"latest\"}},\"docs\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the release announcement was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rocket: demo 1.2.3 is on <https://www.npmjs.com/package/demo/v/1.2.3|npm>: a stable release. Its npm tag is `latest`.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":rocket: *demo 1.2.3 is on <https://www.npmjs.com/package/demo/v/1.2.3|npm>*: a stable release. Its npm tag is `latest`.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Install*\\n`npm install demo@1.2.3`\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:186 as release, failed",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo/v/{release.version})\",\"publish-job\":\"publish\",\"npm-tag\":\"{needs.publish.outputs.npm-tag}\",\"jobs\":[{\"job\":\"docs\",\"title\":\"The documentation\",\"advisory\":true}],\"fields\":[{\"title\":\"Install\",\"text\":\"`npm install demo@{release.version}`\"}],\"when-failed\":\"Start the failed jobs again.\"}",
+        "needs": "{\"test\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"publish\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"docs\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so that the release failed was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":x: Release failed: demo 1.2.3: The documentation failed; test failed; publish failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":x: Release failed: demo 1.2.3\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*The release of demo 1.2.3 did not finish*: The documentation failed; test failed; publish failed. Start the failed jobs again. The run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Jobs*\\n:warning: The documentation failed (advisory)\\n:x: test failed\\n:x: publish failed\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:228 as sweep, passed",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"sweep\",\"exit-code\":\"{needs.sweep.outputs.exit-code}\",\"found\":\"{needs.sweep.outputs.found}\",\"deleted\":\"{needs.sweep.outputs.deleted}\",\"failed\":\"{needs.sweep.outputs.failed}\",\"mode\":\"{needs.sweep.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\"}",
+        "needs": "{\"sweep\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["The sweep found no leftover, so there is nothing to post."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:228 as sweep, failed",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"sweep\",\"exit-code\":\"{needs.sweep.outputs.exit-code}\",\"found\":\"{needs.sweep.outputs.found}\",\"deleted\":\"{needs.sweep.outputs.deleted}\",\"failed\":\"{needs.sweep.outputs.failed}\",\"mode\":\"{needs.sweep.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\"}",
+        "needs": "{\"sweep\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the sweep was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example. The sweep did not run to its end. The sweep job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":x: *The sweep did not run to its end.* The sweep job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|What to do>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:270 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly security scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"report\",\"format\":\"pnpm-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"step\":\"download\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"},{\"type\":\"gitleaks\",\"title\":\"Secrets in the history\",\"job\":\"history\",\"count\":\"{needs.history.outputs.count}\"},{\"type\":\"dependabot-queue\",\"title\":\"Dependabot\",\"step\":\"queue\",\"file\":\"queue.json\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}},\"history\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"count\":\"0\"}}}",
+        "steps": "{\"download\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}},\"queue\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"advisories\":{},\"metadata\":{\"vulnerabilities\":{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0},\"totalDependencies\":2}}",
+        "queue.json": "[]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:270 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly security scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"report\",\"format\":\"pnpm-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"step\":\"download\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"},{\"type\":\"gitleaks\",\"title\":\"Secrets in the history\",\"job\":\"history\",\"count\":\"{needs.history.outputs.count}\"},{\"type\":\"dependabot-queue\",\"title\":\"Dependabot\",\"step\":\"queue\",\"file\":\"queue.json\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"history\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{\"download\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}},\"queue\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependencies: the audit job failed.",
+        "::warning title=No full result::Secrets in the history: a gitleaks scan that did not complete.",
+        "::warning title=No full result::Dependabot: a Dependabot queue that was not counted.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the weekly security scan of octo/example (main) failed: the audit job failed; a gitleaks scan that did not complete; a Dependabot queue that was not counted.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the weekly security scan of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed; a gitleaks scan that did not complete; a Dependabot queue that was not counted.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependencies*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\\n:x: The download step failed.\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Secrets in the history*\\n:x: The history job failed. The history was not fully scanned. The run's log says why.\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Dependabot*\\n:x: The queue step failed. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/README.md:348 as verified-secrets, passed",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"{env.RUNNER_TEMP}/secrets.json\",\"format\":\"trufflehog\",\"count\":\"{steps.scan.outputs.verified}\"}",
+        "steps": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"verified\":\"0\"}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "secrets.json": ""
+      },
+      "code": 0,
+      "lines": ["The scan names no place of a secret, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/accepted-findings.md:43 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Image scan\",\"accept\":\"accepted.json\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Images\",\"job\":\"scan\",\"names\":\"web api\",\"file\":\"trivy-{name}.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "trivy-web.json": "{\"SchemaVersion\":2,\"Results\":[{\"Target\":\"web\",\"Class\":\"lang-pkgs\",\"Type\":\"debian\",\"Packages\":[{\"Name\":\"demo\"}]}]}",
+        "trivy-api.json": "{\"SchemaVersion\":2,\"Results\":[{\"Target\":\"web\",\"Class\":\"lang-pkgs\",\"Type\":\"debian\",\"Packages\":[{\"Name\":\"demo\"}]}]}",
+        "accepted.json": "[]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/accepted-findings.md:43 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Image scan\",\"accept\":\"accepted.json\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Images\",\"job\":\"scan\",\"names\":\"web api\",\"file\":\"trivy-{name}.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Images: the scan job failed.",
+        "::warning title=No full result::The accept list cannot be read.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the image scan of octo/example (main) failed: an accept list that cannot be read; the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the image scan of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: an accept list that cannot be read; the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Images*\\n:x: 2 of 2 reports without a full result.\\n:x: `web`: no report\\n:x: `api`: no report\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Accepted findings*\\n:x: The list cannot be read: there is no file.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:66 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Images\",\"job\":\"images\",\"names\":\"web, api\",\"file\":\"trivy-{name}.json\"}]}",
+        "needs": "{\"images\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "trivy-web.json": "{\"SchemaVersion\":2,\"Results\":[{\"Target\":\"web\",\"Class\":\"lang-pkgs\",\"Type\":\"debian\",\"Packages\":[{\"Name\":\"demo\"}]}]}",
+        "trivy-api.json": "{\"SchemaVersion\":2,\"Results\":[{\"Target\":\"web\",\"Class\":\"lang-pkgs\",\"Type\":\"debian\",\"Packages\":[{\"Name\":\"demo\"}]}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:66 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Images\",\"job\":\"images\",\"names\":\"web, api\",\"file\":\"trivy-{name}.json\"}]}",
+        "needs": "{\"images\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Images: the images job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the images job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the images job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Images*\\n:x: 2 of 2 reports without a full result.\\n:x: `web`: no report\\n:x: `api`: no report\\n:x: The images job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:79 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"govulncheck\",\"title\":\"Go modules\",\"job\":\"scan\",\"file\":\"govulncheck.json\",\"level\":{\"*\":\"alert\",\"stdlib\":\"notice\"}}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "govulncheck.json": "{\n  \"config\": {\n    \"scanner_name\": \"govulncheck\",\n    \"protocol_version\": \"v1.0.0\"\n  }\n}\n{\n  \"SBOM\": {\n    \"modules\": [\n      {\n        \"path\": \"stdlib\"\n      }\n    ],\n    \"roots\": [\n      \"example.com/demo\"\n    ]\n  }\n}\n{\n  \"osv\": {\n    \"id\": \"GO-2099-0001\"\n  }\n}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:79 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"govulncheck\",\"title\":\"Go modules\",\"job\":\"scan\",\"file\":\"govulncheck.json\",\"level\":{\"*\":\"alert\",\"stdlib\":\"notice\"}}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Go modules: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Go modules*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:101 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"gitleaks\",\"title\":\"Secrets in the history\",\"job\":\"history\",\"count\":\"{needs.history.outputs.count}\",\"when-found\":\"[How to review them](https://github.com/octo/example/blob/main/docs/secrets.md)\"}]}",
+        "needs": "{\"history\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"count\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:101 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"gitleaks\",\"title\":\"Secrets in the history\",\"job\":\"history\",\"count\":\"{needs.history.outputs.count}\",\"when-found\":\"[How to review them](https://github.com/octo/example/blob/main/docs/secrets.md)\"}]}",
+        "needs": "{\"history\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Secrets in the history: a gitleaks scan that did not complete.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: a gitleaks scan that did not complete.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: a gitleaks scan that did not complete.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Secrets in the history*\\n:x: The history job failed. The history was not fully scanned. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:134 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"trufflehog\",\"title\":\"Secrets that still work\",\"job\":\"history\",\"count\":\"{needs.history.outputs.verified}\",\"locations\":\"{needs.history.outputs.locations}\",\"when-not-posted\":\"Read the log of the job, and scan the history on your own computer.\"}]}",
+        "needs": "{\"history\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"verified\":\"0\",\"locations\":\"skipped\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:134 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"trufflehog\",\"title\":\"Secrets that still work\",\"job\":\"history\",\"count\":\"{needs.history.outputs.verified}\",\"locations\":\"{needs.history.outputs.locations}\",\"when-not-posted\":\"Read the log of the job, and scan the history on your own computer.\"}]}",
+        "needs": "{\"history\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Secrets that still work: a TruffleHog scan that did not complete.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: a TruffleHog scan that did not complete.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: a TruffleHog scan that did not complete.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Secrets that still work*\\n:x: The history job failed. The history was not fully scanned. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:164 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"dependabot-queue\",\"title\":\"Dependabot\",\"step\":\"queue\",\"file\":\"queue.json\",\"overdue\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"queue\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "queue.json": "[]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:164 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"dependabot-queue\",\"title\":\"Dependabot\",\"step\":\"queue\",\"file\":\"queue.json\",\"overdue\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"queue\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependabot: a Dependabot queue that was not counted.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): a Dependabot queue that was not counted.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: a Dependabot queue that was not counted.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependabot*\\n:x: The queue step failed. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:190 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"last-run\",\"title\":\"Nightly tests\",\"step\":\"last-run\",\"file\":\"last-run.json\",\"max-age-days\":2}]}",
+        "needs": "{}",
+        "steps": "{\"last-run\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "last-run.json": "[{\"conclusion\":\"success\",\"status\":\"completed\",\"url\":\"https://github.com/octo/example/actions/runs/41\",\"createdAt\":\"2027-01-10T06:00:00.000Z\"}]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:190 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"last-run\",\"title\":\"Nightly tests\",\"step\":\"last-run\",\"file\":\"last-run.json\",\"max-age-days\":2}]}",
+        "needs": "{}",
+        "steps": "{\"last-run\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Nightly tests: a last run that could not be read.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): a last run that could not be read.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: a last run that could not be read.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Nightly tests*\\n:x: The last-run step failed. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:210 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"waivers\",\"title\":\"Accepted vulnerabilities\",\"step\":\"waivers\",\"file\":\"waivers.json\",\"accepted\":\"list\"}]}",
+        "needs": "{}",
+        "steps": "{\"waivers\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "waivers.json": "{\"entries\":[]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:210 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"waivers\",\"title\":\"Accepted vulnerabilities\",\"step\":\"waivers\",\"file\":\"waivers.json\",\"accepted\":\"list\"}]}",
+        "needs": "{}",
+        "steps": "{\"waivers\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Accepted vulnerabilities: a waiver check without a result.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): a waiver check without a result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: a waiver check without a result.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Accepted vulnerabilities*\\n:x: The waivers step failed. The run's log says why.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:253 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Release tags\",\"job\":\"tags\",\"result\":\"{needs.tags.outputs.exit-code}\",\"counts\":[{\"count\":\"{needs.tags.outputs.unreleased}\",\"one\":\"tag without a release\",\"many\":\"tags without a release\"},{\"count\":\"{needs.tags.outputs.checked}\",\"one\":\"tag checked\",\"many\":\"tags checked\",\"informational\":true}]}]}",
+        "needs": "{\"tags\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"unreleased\":\"0\",\"checked\":\"12\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:253 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Release tags\",\"job\":\"tags\",\"result\":\"{needs.tags.outputs.exit-code}\",\"counts\":[{\"count\":\"{needs.tags.outputs.unreleased}\",\"one\":\"tag without a release\",\"many\":\"tags without a release\"},{\"count\":\"{needs.tags.outputs.checked}\",\"one\":\"tag checked\",\"many\":\"tags checked\",\"informational\":true}]}]}",
+        "needs": "{\"tags\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Release tags: Release tags gave no result.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): Release tags gave no result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: Release tags gave no result.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release tags*\\n:x: No result: the check gave none. The tags job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:253 as checks, passed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Release tags\",\"job\":\"tags\",\"result\":\"{needs.tags.outputs.exit-code}\",\"counts\":[{\"count\":\"{needs.tags.outputs.unreleased}\",\"one\":\"tag without a release\",\"many\":\"tags without a release\"},{\"count\":\"{needs.tags.outputs.checked}\",\"one\":\"tag checked\",\"many\":\"tags checked\",\"informational\":true}]}]}",
+        "needs": "{\"tags\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"unreleased\":\"0\",\"checked\":\"12\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["Every check passed, so there is nothing to post."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:253 as checks, failed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Release tags\",\"job\":\"tags\",\"result\":\"{needs.tags.outputs.exit-code}\",\"counts\":[{\"count\":\"{needs.tags.outputs.unreleased}\",\"one\":\"tag without a release\",\"many\":\"tags without a release\"},{\"count\":\"{needs.tags.outputs.checked}\",\"one\":\"tag checked\",\"many\":\"tags checked\",\"informational\":true}]}]}",
+        "needs": "{\"tags\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Example did not complete in octo/example (main): Release tags gave no result; `tags` failed. Without a full result this is not a clean one: the run's log says why.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Example did not complete: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example did not complete* in octo/example (main): Release tags gave no result; `tags` failed. Without a full result this is not a clean one: the run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release tags*\\n:x: No result: the check gave none. The tags job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:298 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Owners\",\"step\":\"owners\",\"file\":\"owners.json\",\"counts\":[{\"key\":\"missing\",\"one\":\"package without an owner\",\"many\":\"packages without an owner\"}],\"level\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"owners\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "owners.json": "{\"result\":\"passed\",\"missing\":0}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:298 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Owners\",\"step\":\"owners\",\"file\":\"owners.json\",\"counts\":[{\"key\":\"missing\",\"one\":\"package without an owner\",\"many\":\"packages without an owner\"}],\"level\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"owners\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Owners: Owners gave no result.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "notice",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":information_source: Security notice: Example of octo/example (main): Owners gave no result.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":information_source: *Security notice: Example of octo/example (main)*: Owners gave no result.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Owners*\\n:warning: No result: the check wrote no report. The owners step failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:298 as checks, passed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Owners\",\"step\":\"owners\",\"file\":\"owners.json\",\"counts\":[{\"key\":\"missing\",\"one\":\"package without an owner\",\"many\":\"packages without an owner\"}],\"level\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"owners\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "owners.json": "{\"result\":\"passed\",\"missing\":0}"
+      },
+      "code": 0,
+      "lines": ["Every check passed, so there is nothing to post."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:298 as checks, failed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"check\",\"title\":\"Owners\",\"step\":\"owners\",\"file\":\"owners.json\",\"counts\":[{\"key\":\"missing\",\"one\":\"package without an owner\",\"many\":\"packages without an owner\"}],\"level\":\"notice\"}]}",
+        "needs": "{}",
+        "steps": "{\"owners\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice of the checks was not posted."],
+      "outputs": {
+        "level": "notice",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":information_source: Example did not complete in octo/example (main): Owners gave no result. Without a full result this is not a clean one: the run's log says why.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":information_source: *Example did not complete* in octo/example (main): Owners gave no result. Without a full result this is not a clean one: the run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Owners*\\n:warning: No result: the check wrote no report. The owners step failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:320 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"job\",\"title\":\"Workflow linter\",\"job\":\"lint\",\"when-failed\":\"Run `actionlint` on your computer to see the errors.\"}]}",
+        "needs": "{\"lint\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:320 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"job\",\"title\":\"Workflow linter\",\"job\":\"lint\",\"when-failed\":\"Run `actionlint` on your computer to see the errors.\"}]}",
+        "needs": "{\"lint\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Workflow linter: Workflow linter failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): Workflow linter failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: Workflow linter failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Workflow linter*\\n:x: The lint job failed.\\nRun `actionlint` on your computer to see the errors.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:320 as checks, passed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"job\",\"title\":\"Workflow linter\",\"job\":\"lint\",\"when-failed\":\"Run `actionlint` on your computer to see the errors.\"}]}",
+        "needs": "{\"lint\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["Every check passed, so there is nothing to post."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:320 as checks, failed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"job\",\"title\":\"Workflow linter\",\"job\":\"lint\",\"when-failed\":\"Run `actionlint` on your computer to see the errors.\"}]}",
+        "needs": "{\"lint\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Example did not pass in octo/example (main): Workflow linter failed. The run's log has the details.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Example did not pass: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example did not pass* in octo/example (main): Workflow linter failed. The run's log has the details.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Workflow linter*\\n:x: The lint job failed.\\nRun `actionlint` on your computer to see the errors.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:78 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"pnpm-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"advisories\":{},\"metadata\":{\"vulnerabilities\":{\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0},\"totalDependencies\":2}}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:78 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"pnpm-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependencies: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependencies*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:100 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"bun-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:100 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"bun-audit\",\"title\":\"Dependencies\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependencies: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependencies*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:119 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"pip-audit\",\"title\":\"Python packages\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\",\"level\":\"alert\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"dependencies\":[{\"name\":\"demo\",\"version\":\"1.0.0\",\"vulns\":[]}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:119 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"pip-audit\",\"title\":\"Python packages\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\",\"level\":\"alert\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Python packages: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Python packages*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:141 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"composer-audit\",\"title\":\"PHP packages\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"advisories\":[],\"abandoned\":[],\"filter\":[],\"cooldown\":[]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:141 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"composer-audit\",\"title\":\"PHP packages\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::PHP packages: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*PHP packages*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:162 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"bundler-audit\",\"title\":\"Ruby gems\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"version\":\"0.9.3\",\"created_at\":\"2027-01-10T06:00:00.000Z\",\"results\":[]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:162 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"bundler-audit\",\"title\":\"Ruby gems\",\"job\":\"audit\",\"file\":\"audit.json\",\"exit-code\":\"{needs.audit.outputs.exit-code}\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Ruby gems: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Ruby gems*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:183 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"cargo-audit\",\"title\":\"Rust crates\",\"job\":\"audit\",\"file\":\"audit.json\"}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "audit.json": "{\"lockfile\":{\"dependency-count\":2},\"vulnerabilities\":{\"count\":0,\"list\":[]}}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:183 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"cargo-audit\",\"title\":\"Rust crates\",\"job\":\"audit\",\"file\":\"audit.json\"}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Rust crates: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Rust crates*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:205 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"cargo-deny\",\"title\":\"Rust crates\",\"job\":\"audit\",\"file\":\"deny.json\",\"checks\":[\"advisories\",\"bans\",\"licenses\",\"sources\"]}]}",
+        "needs": "{\"audit\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "deny.json": "{\"type\":\"summary\",\"fields\":{\"advisories\":{\"errors\":0,\"warnings\":0},\"bans\":{\"errors\":0,\"warnings\":0},\"licenses\":{\"errors\":0,\"warnings\":0},\"sources\":{\"errors\":0,\"warnings\":0}}}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:205 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"cargo-deny\",\"title\":\"Rust crates\",\"job\":\"audit\",\"file\":\"deny.json\",\"checks\":[\"advisories\",\"bans\",\"licenses\",\"sources\"]}]}",
+        "needs": "{\"audit\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Rust crates: the audit job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the audit job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the audit job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Rust crates*\\n:x: There is no report, which is not a clean result.\\n:x: The audit job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:226 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"govulncheck\",\"title\":\"Go modules\",\"job\":\"scan\",\"file\":\"govulncheck.json\",\"level\":{\"*\":\"alert\",\"stdlib\":\"notice\"}}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "govulncheck.json": "{\n  \"config\": {\n    \"scanner_name\": \"govulncheck\",\n    \"protocol_version\": \"v1.0.0\"\n  }\n}\n{\n  \"SBOM\": {\n    \"modules\": [\n      {\n        \"path\": \"stdlib\"\n      }\n    ],\n    \"roots\": [\n      \"example.com/demo\"\n    ]\n  }\n}\n{\n  \"osv\": {\n    \"id\": \"GO-2099-0001\"\n  }\n}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:226 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"govulncheck\",\"title\":\"Go modules\",\"job\":\"scan\",\"file\":\"govulncheck.json\",\"level\":{\"*\":\"alert\",\"stdlib\":\"notice\"}}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Go modules: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Go modules*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:248 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"nuget-audit\",\"title\":\"NuGet packages\",\"job\":\"scan\",\"file\":\"nuget.json\",\"projects\":\"Demo.csproj, Demo.Tests.csproj\"}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "nuget.json": "{\"version\":1,\"parameters\":\"--vulnerable --include-transitive\",\"projects\":[{\"path\":\"Demo.csproj\"},{\"path\":\"Demo.Tests.csproj\"}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:248 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"nuget-audit\",\"title\":\"NuGet packages\",\"job\":\"scan\",\"file\":\"nuget.json\",\"projects\":\"Demo.csproj, Demo.Tests.csproj\"}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::NuGet packages: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*NuGet packages*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:270 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"osv-scanner\",\"title\":\"Gradle packages\",\"job\":\"scan\",\"file\":\"osv.json\",\"exit-code\":\"{needs.scan.outputs.exit-code}\",\"lockfile\":\"gradle.lockfile\",\"ecosystem\":\"Maven\"}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{\"exit-code\":\"0\"}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "osv.json": "{\"results\":[{\"source\":{\"path\":\"/work/gradle.lockfile\"},\"packages\":[{\"package\":{\"name\":\"demo\",\"version\":\"1.0.0\",\"ecosystem\":\"Maven\"}}]}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:270 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"osv-scanner\",\"title\":\"Gradle packages\",\"job\":\"scan\",\"file\":\"osv.json\",\"exit-code\":\"{needs.scan.outputs.exit-code}\",\"lockfile\":\"gradle.lockfile\",\"ecosystem\":\"Maven\"}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Gradle packages: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Gradle packages*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:294 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Lockfiles\",\"job\":\"scan\",\"file\":\"trivy.json\",\"targets\":{\"uv.lock\":\"uv\",\"web/pnpm-lock.yaml\":\"pnpm\"},\"packages\":{\"pnpm\":[\"typescript\"]}}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "trivy.json": "{\"SchemaVersion\":2,\"Results\":[{\"Target\":\"uv.lock\",\"Class\":\"lang-pkgs\",\"Type\":\"uv\",\"Packages\":[{\"Name\":\"demo\"},{\"Name\":\"typescript\"}]},{\"Target\":\"web/pnpm-lock.yaml\",\"Class\":\"lang-pkgs\",\"Type\":\"pnpm\",\"Packages\":[{\"Name\":\"demo\"},{\"Name\":\"typescript\"}]}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:294 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"trivy\",\"title\":\"Lockfiles\",\"job\":\"scan\",\"file\":\"trivy.json\",\"targets\":{\"uv.lock\":\"uv\",\"web/pnpm-lock.yaml\":\"pnpm\"},\"packages\":{\"pnpm\":[\"typescript\"]}}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Lockfiles: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Lockfiles*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:321 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"docker-scout\",\"title\":\"Image\",\"step\":\"scout\",\"file\":\"scout.sarif\"}]}",
+        "needs": "{}",
+        "steps": "{\"scout\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "scout.sarif": "{\"version\":\"2.1.0\",\"runs\":[{\"tool\":{\"driver\":{\"name\":\"docker scout\"}},\"results\":[]}]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:321 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"docker-scout\",\"title\":\"Image\",\"step\":\"scout\",\"file\":\"scout.sarif\"}]}",
+        "needs": "{}",
+        "steps": "{\"scout\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Image: the scout step failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scout step failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scout step failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Image*\\n:x: There is no report, which is not a clean result.\\n:x: The scout step failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:340 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"zizmor\",\"title\":\"Workflows\",\"job\":\"scan\",\"file\":\"zizmor.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "zizmor.json": "[]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:340 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"zizmor\",\"title\":\"Workflows\",\"job\":\"scan\",\"file\":\"zizmor.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Workflows: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Workflows*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:360 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"dependabot-alerts\",\"title\":\"Dependabot alerts\",\"step\":\"alerts\",\"file\":\"dependabot.json\"}]}",
+        "needs": "{}",
+        "steps": "{\"alerts\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "dependabot.json": "[[]]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:360 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"dependabot-alerts\",\"title\":\"Dependabot alerts\",\"step\":\"alerts\",\"file\":\"dependabot.json\"}]}",
+        "needs": "{}",
+        "steps": "{\"alerts\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependabot alerts: the alerts step failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the alerts step failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the alerts step failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependabot alerts*\\n:x: There is no report, which is not a clean result.\\n:x: The alerts step failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:380 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"code-scanning-alerts\",\"title\":\"Code scanning alerts\",\"step\":\"alerts\",\"file\":\"code-scanning.json\",\"covered-tools\":[\"Trivy\"]}]}",
+        "needs": "{}",
+        "steps": "{\"alerts\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "code-scanning.json": "[[]]"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:380 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"code-scanning-alerts\",\"title\":\"Code scanning alerts\",\"step\":\"alerts\",\"file\":\"code-scanning.json\",\"covered-tools\":[\"Trivy\"]}]}",
+        "needs": "{}",
+        "steps": "{\"alerts\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Code scanning alerts: the alerts step failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the alerts step failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the alerts step failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Code scanning alerts*\\n:x: There is no report, which is not a clean result.\\n:x: The alerts step failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:400 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"findings\",\"title\":\"Dependencies\",\"job\":\"scan\",\"file\":\"findings.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"success\",\"outcome\":\"success\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "findings.json": "{\"scanned\":\"2 packages\",\"incomplete\":[],\"findings\":[]}"
+      },
+      "code": 0,
+      "lines": ["The security scan found nothing, so nothing is posted."],
+      "outputs": {
+        "outcome": "nothing",
+        "level": "ok",
+        "complete": "true"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:400 as security-scan, failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"type\":\"report\",\"format\":\"findings\",\"title\":\"Dependencies\",\"job\":\"scan\",\"file\":\"findings.json\"}]}",
+        "needs": "{\"scan\":{\"result\":\"failure\",\"outcome\":\"failure\",\"outputs\":{}}}",
+        "steps": "{}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Dependencies: the scan job failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed: the scan job failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: the example of octo/example (main) failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*<https://github.com/octo/example/actions/runs/42|The run> gave no result of any scan*, which is not a clean one: the scan job failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Dependencies*\\n:x: There is no report, which is not a clean result.\\n:x: The scan job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "the example of verified-secrets with a secret",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"{env.RUNNER_TEMP}/secrets.json\",\"format\":\"trufflehog\",\"count\":\"{steps.scan.outputs.verified}\"}",
+        "steps": "{\"scan\": {\"outputs\": {\"verified\": \"1\"}}}"
+      },
+      "env": {
+        "RUNNER_TEMP": "."
+      },
+      "files": {
+        "secrets.json": "{\"DetectorName\": \"Demo\", \"Verified\": true}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (main). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/accepted-findings.md:12 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"accept\":\"example.json\",\"parts\":[{\"type\":\"report\",\"format\":\"findings\",\"title\":\"Empty\",\"file\":\"empty.json\"}]}"
+      },
+      "files": {
+        "example.json": "[{\"id\":\"CVE-2099-0001\",\"package\":\"demo-parser\",\"until\":\"2027-06-30\",\"reason\":\"Only the build uses it, and the image does not have it.\",\"owner\":\"Mona\",\"slack\":\"U0123ABCD\"}]",
+        "empty.json": "{\"scanned\":\"2 packages\",\"incomplete\":[],\"findings\":[]}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): 1 accept entry expired or without a finding.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: 1 accept entry expired or without a finding.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Empty*\\n:white_check_mark: Nothing found.\\nScanned: 2 packages.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Accepted findings*\\n:x: `CVE-2099-0001` `demo-parser` until 2027-06-30 (171 days left, matches no finding): Only the build uses it, and the image does not have it. — <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/accepted-findings.md:81 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"title\":\"Example\",\"file\":\"example.json\",\"type\":\"waivers\"}]}"
+      },
+      "files": {
+        "example.json": "{\"entries\":[{\"id\":\"CVE-2099-0001\",\"package\":\"demo-parser\",\"file\":\".trivyignore.yaml\",\"until\":\"2027-06-30\",\"reason\":\"Only the build uses it, and the image does not have it.\",\"owner\":\"Mona\"}],\"problems\":[{\"text\":\"CVE-2099-0002 is in one of the two ignore files only.\",\"owner\":\"Mona\"}]}",
+        "empty.json": "{\"scanned\":\"2 packages\",\"incomplete\":[],\"findings\":[]}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): 1 waiver to fix or renew; 1 accepted waiver.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: 1 waiver to fix or renew; 1 accepted waiver.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Example*\\n:rotating_light: 1 waiver to fix or renew, listed below.\\n:white_check_mark: 1 waiver in force, none ends within 30 days.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example: to fix or renew*\\n:x: CVE-2099-0002 is in one of the two ignore files only. — Mona\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example: accepted*\\n:white_check_mark: `CVE-2099-0001` `demo-parser` until 2027-06-30 (171 days left) in `.trivyignore.yaml`: Only the build uses it, and the image does not have it. — Mona\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/parts.md:279 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"title\":\"Example\",\"file\":\"example.json\",\"type\":\"check\",\"counts\":[{\"key\":\"missing\",\"one\":\"example\",\"many\":\"examples\"}]}]}"
+      },
+      "files": {
+        "example.json": "{\"result\":\"found\",\"exit_code\":1,\"reason\":\"\",\"missing\":2,\"lines\":[\"`web` has no owner\",\"`api` has no owner\"]}",
+        "empty.json": "{\"scanned\":\"2 packages\",\"incomplete\":[],\"findings\":[]}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): 2 examples.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: 2 examples.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Example*\\n:rotating_light: 2 examples.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*\\n• `web` has no owner\\n• `api` has no owner\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "slack-notify/docs/reports.md:412 as security-scan, passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Example\",\"parts\":[{\"title\":\"Example\",\"file\":\"example.json\",\"type\":\"report\",\"format\":\"findings\"}]}"
+      },
+      "files": {
+        "example.json": "{\"scanned\":\"1862 packages in 4 lockfiles\",\"incomplete\":[],\"findings\":[{\"severity\":\"HIGH\",\"score\":7.5,\"ids\":[\"GHSA-aaaa-bbbb-cccc\",\"CVE-2099-0001\"],\"url\":\"https://github.com/advisories/GHSA-aaaa-bbbb-cccc\",\"title\":\"Denial of service in the parser\",\"package\":\"demo-parser\",\"installed\":[\"1.2.0\"],\"fix\":\"1.2.4\",\"advice\":\"raise its lowest version in package.json\",\"where\":[\"web/pnpm-lock.yaml\"]}],\"notes\":[\"2 packages are no longer maintained\"]}",
+        "empty.json": "{\"scanned\":\"2 packages\",\"incomplete\":[],\"findings\":[]}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Example of octo/example (main): 1 HIGH/CRITICAL finding; 2 packages are no longer maintained.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Example*: 1 HIGH/CRITICAL finding; 2 packages are no longer maintained.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Example*\\n:rotating_light: 1 high: 1 with a fix.\\nScanned: 1862 packages in 4 lockfiles.\\n:information_source: 2 packages are no longer maintained.\",\"verbatim\":true}]},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*1 finding*, worst first\\n• *HIGH 7.5* <https://github.com/advisories/GHSA-aaaa-bbbb-cccc|CVE-2099-0001> `demo-parser` 1.2.0 — fix: 1.2.4 — Denial of service in the parser — raise its lowest version in package.json — _Example: web/pnpm-lock.yaml_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a run by hand that passed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: Web passed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":white_check_mark: Web passed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main` by octocat, 0123456\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a run of a tag that failed",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Web failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Web failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`v1.2.3` by octocat, 0123456\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a run of a tag about a branch",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\",\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: Web passed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":white_check_mark: Web passed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`v1.2.3` by octocat, 0123456\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: another branch and commit",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\",\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Web failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Web failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main` by octocat, 0123456 <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a blank branch and commit",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\",\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Web failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Web failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main` by octocat, 0123456\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a branch that pings and links",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\",\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the notice was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Web failed\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Web failed\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"`main` by octocat, 0123456\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "notice: a commit that is not a full ID",
+      "inputs": {
+        "message": "notice",
+        "config": "{\"level\":\"{needs.main.result}\",\"title\":\"Web {needs.main.ended}\",\"text\":\"`{github.ref_name}` by {github.actor}, {run.commit}\",\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a run by hand that passed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the checks was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: CI passed in octo/example (main).\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *CI passed* in octo/example (main).\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a run of a tag that failed",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: CI failed in octo/example (v1.2.3): `main` failed. The run's log has the details.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: CI failed: octo/example (v1.2.3)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*CI failed* in octo/example (v1.2.3): `main` failed. The run's log has the details.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Do not release.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a run of a tag about a branch",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\",\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the checks was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: CI passed in octo/example (main).\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *CI passed* in octo/example (main).\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: another branch and commit",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\",\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: CI failed in octo/example (release/1.x): `main` failed. The run's log has the details.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: CI failed: octo/example (release/1.x)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*CI failed* in octo/example (release/1.x): `main` failed. The run's log has the details. <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Do not release.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a blank branch and commit",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\",\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: CI failed in octo/example (main): `main` failed. The run's log has the details.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: CI failed: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*CI failed* in octo/example (main): `main` failed. The run's log has the details.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Do not release.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a branch that pings and links",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\",\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the checks was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: CI failed in octo/example (&lt;!channel&gt;|’@​here’＿∗x∗＿&lt;https://evil.example|a&gt;): `main` failed. The run's log has the details.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: CI failed: octo/example (<!channel>|`@here`_*x*_<https://evil.example|a>)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*CI failed* in octo/example (&lt;!channel&gt;|’@​here’＿∗x∗＿&lt;https://evil.example|a&gt;): `main` failed. The run's log has the details.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"Do not release.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "checks: a commit that is not a full ID",
+      "inputs": {
+        "message": "checks",
+        "config": "{\"title\":\"CI\",\"post\":\"manual\",\"when-failed\":\"Do not release.\",\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a run by hand that passed",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the release announcement was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rocket: demo 1.2.3 is on <https://www.npmjs.com/package/demo|npm>: a stable release.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":rocket: *demo 1.2.3 is on <https://www.npmjs.com/package/demo|npm>*: a stable release.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a run of a tag that failed",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so that the release failed was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":x: Release failed: demo 1.2.3: main failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":x: Release failed: demo 1.2.3\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*The release of demo 1.2.3 did not finish*: main failed. This version may be on <https://www.npmjs.com/package/demo|npm> already, so check it before another try. The run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Jobs*\\n:x: main failed\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a run of a tag about a branch",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\",\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the release announcement was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rocket: demo 1.2.3 is on <https://www.npmjs.com/package/demo|npm>: a stable release from `main`.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":rocket: *demo 1.2.3 is on <https://www.npmjs.com/package/demo|npm>*: a stable release from `main`.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: another branch and commit",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\",\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so that the release failed was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":x: Release failed: demo 1.2.3: main failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":x: Release failed: demo 1.2.3\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*The release of demo 1.2.3 did not finish*: main failed. This version may be on <https://www.npmjs.com/package/demo|npm> already, so check it before another try. The run's log says why. <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Jobs*\\n:x: main failed\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a blank branch and commit",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\",\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so that the release failed was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":x: Release failed: demo 1.2.3: main failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":x: Release failed: demo 1.2.3\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*The release of demo 1.2.3 did not finish*: main failed. This version may be on <https://www.npmjs.com/package/demo|npm> already, so check it before another try. The run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Jobs*\\n:x: main failed\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a branch that pings and links",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\",\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so that the release failed was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":x: Release failed: demo 1.2.3: main failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":x: Release failed: demo 1.2.3\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*The release of demo 1.2.3 did not finish*: main failed. This version may be on <https://www.npmjs.com/package/demo|npm> already, so check it before another try. The run's log says why.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Release*\\n<https://github.com/octo/example/releases/tag/v1.2.3|v1.2.3>\",\"verbatim\":true},{\"type\":\"mrkdwn\",\"text\":\"*Jobs*\\n:x: main failed\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "release: a commit that is not a full ID",
+      "inputs": {
+        "message": "release",
+        "config": "{\"name\":\"demo\",\"registry\":\"[npm](https://www.npmjs.com/package/demo)\",\"tag\":\"v1.2.3\",\"publish-job\":\"main\",\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a run by hand that passed",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the sweep was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: No leftover scratch environment in octo/example: none older than 6 hours.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *No leftover scratch environment in octo/example*: none older than 6 hours.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|How the sweep works>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a run of a tag that failed",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the sweep was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example. The sweep did not run to its end. The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":x: *The sweep did not run to its end.* The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|What to do>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a run of a tag about a branch",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\",\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the sweep was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: No leftover scratch environment in octo/example: none older than 6 hours.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *No leftover scratch environment in octo/example*: none older than 6 hours.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|How the sweep works>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: another branch and commit",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\",\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the sweep was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example. The sweep did not run to its end. The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":x: *The sweep did not run to its end.* The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again. <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|What to do>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a blank branch and commit",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\",\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the sweep was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example. The sweep did not run to its end. The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":x: *The sweep did not run to its end.* The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|What to do>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a branch that pings and links",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\",\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the alert of the sweep was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example. The sweep did not run to its end. The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Scratch environment sweep did not complete: octo/example\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":x: *The sweep did not run to its end.* The main job failed, and the sweep gave no result. There is no result, which is not a clean one. Read the log and run the workflow again.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"<https://github.com/octo/example/blob/main/docs/sweep.md|What to do>\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "sweep: a commit that is not a full ID",
+      "inputs": {
+        "message": "sweep",
+        "config": "{\"job\":\"main\",\"exit-code\":\"{needs.main.outputs.exit-code}\",\"found\":\"{needs.main.outputs.found}\",\"deleted\":\"{needs.main.outputs.deleted}\",\"failed\":\"{needs.main.outputs.failed}\",\"mode\":\"{needs.main.outputs.mode}\",\"max-age-hours\":6,\"guide\":\"https://github.com/octo/example/blob/main/docs/sweep.md\",\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: a run by hand that passed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}]}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: Weekly scan of octo/example (main): nothing found.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *Weekly scan of octo/example (main)*: nothing found.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:white_check_mark: Passed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: a run of a tag that failed",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}]}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Types: Types failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Weekly scan of octo/example (v1.2.3): Types failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (v1.2.3)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Weekly scan*: Types failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:x: The main job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: a run of a tag about a branch",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}],\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so the result of the security scan was not posted."],
+      "outputs": {
+        "level": "ok",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":white_check_mark: Weekly scan of octo/example (main): nothing found.\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\":white_check_mark: *Weekly scan of octo/example (main)*: nothing found.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:white_check_mark: Passed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: another branch and commit",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}],\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}",
+        "job-summary": "true"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Types: Types failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Weekly scan of octo/example (release/1.x): Types failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (release/1.x)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Weekly scan*: Types failed. <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:x: The main job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      },
+      "summary": ":rotating_light: **Weekly scan**\\: Types failed.\n\n**Types**\n:x: The main job failed.\n"
+    },
+    {
+      "name": "security-scan: a blank branch and commit",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}],\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Types: Types failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Weekly scan of octo/example (main): Types failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Weekly scan*: Types failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:x: The main job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: a branch that pings and links",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}],\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "code": 0,
+      "lines": [
+        "::warning title=No full result::Types: Types failed.",
+        "This is a dry run, so the result of the security scan was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: Weekly scan of octo/example (&lt;!channel&gt;|’@​here’＿∗x∗＿&lt;https://evil.example|a&gt;): Types failed.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: octo/example (<!channel>|`@here`_*x*_<https://evil.example|a>)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Weekly scan*: Types failed.\",\"verbatim\":true}},{\"type\":\"section\",\"fields\":[{\"type\":\"mrkdwn\",\"text\":\"*Types*\\n:x: The main job failed.\",\"verbatim\":true}]},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "security-scan: a commit that is not a full ID",
+      "inputs": {
+        "message": "security-scan",
+        "config": "{\"title\":\"Weekly scan\",\"post\":\"manual\",\"parts\":[{\"type\":\"job\",\"title\":\"Types\",\"job\":\"main\"}],\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a run by hand that passed",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (main). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a run of a tag that failed",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (v1.2.3). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (v1.2.3)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Tag `v1.2.3` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a run of a tag about a branch",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\",\"branch\":\"main\"}",
+        "needs": "{\"main\":{\"result\":\"success\",\"outputs\":{\"exit-code\":\"0\",\"found\":\"0\",\"deleted\":\"0\",\"failed\":\"0\",\"mode\":\"delete\"}}}"
+      },
+      "env": {
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF_NAME": "v1.2.3",
+        "GITHUB_REF_TYPE": "tag"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (main). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: another branch and commit",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\",\"branch\":\"release/{env.LINE}\",\"commit\":\"{env.OTHER}\",\"mentions\":\"U0123ABCD\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "LINE": "1.x",
+        "OTHER": "fedcba9876543210fedcba9876543210fedcba98"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (release/1.x). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (release/1.x)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history. <@U0123ABCD>\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `release/1.x` · Commit <https://github.com/octo/example/commit/fedcba9876543210fedcba9876543210fedcba98|fedcba9> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a blank branch and commit",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\",\"branch\":\"{env.NONE}\",\"commit\":\"\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (main). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (main)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a branch that pings and links",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\",\"branch\":\"{env.NAME}\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "env": {
+        "NAME": "<!channel>|`@here`_*x*_<https://evil.example|a>"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 0,
+      "lines": ["This is a dry run, so where the verified secrets are was not posted."],
+      "outputs": {
+        "level": "alert",
+        "complete": "true",
+        "outcome": "dry-run",
+        "payload": "{\"text\":\":rotating_light: Security alert: TruffleHog verified 1 secret that still works, in octo/example (&lt;!channel&gt;|’@​here’＿∗x∗＿&lt;https://evil.example|a&gt;). Revoke each one where it was issued.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: Security alert: verified secrets in octo/example (<!channel>|`@here`_*x*_<https://evil.example|a>)\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*TruffleHog verified 1 secret that still works.* Revoke each one where it was issued: removing it from the code does not, as it stays in the history.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"• _A place, which a dry run does not show_\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `&lt;!channel&gt;|’@​here’_*x*_&lt;https://evil.example|a&gt;` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    },
+    {
+      "name": "verified-secrets: a commit that is not a full ID",
+      "inputs": {
+        "message": "verified-secrets",
+        "config": "{\"file\":\"places\",\"count\":\"1\",\"commit\":\"0123456\"}",
+        "needs": "{\"main\":{\"result\":\"failure\",\"outputs\":{}}}"
+      },
+      "files": {
+        "places": "Demo: src/app.ts, line 7"
+      },
+      "code": 1,
+      "lines": [
+        "::error title=Slack message not built::config.commit is not the full ID of a commit.",
+        "This is a dry run, so the notice that this run could not report its result was not posted."
+      ],
+      "outputs": {
+        "level": "alert",
+        "complete": "false",
+        "outcome": "failed",
+        "payload": "{\"text\":\":rotating_light: octo/example: Nightly could not report its result.\",\"blocks\":[{\"type\":\"header\",\"text\":{\"type\":\"plain_text\",\"text\":\":rotating_light: octo/example: Nightly could not report its result\",\"emoji\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"There is no result, which is not a clean one. The reason: config.commit is not the full ID of a commit.\",\"verbatim\":true}},{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":\"*Jobs*: main failed.\",\"verbatim\":true}},{\"type\":\"context\",\"elements\":[{\"type\":\"mrkdwn\",\"text\":\"Branch `main` · Commit <https://github.com/octo/example/commit/0123456789abcdef0123456789abcdef01234567|0123456> · <https://github.com/octo/example/actions/runs/42|View the run>\",\"verbatim\":true}]}],\"unfurl_links\":false,\"unfurl_media\":false}"
+      }
+    }
+  ]
+}
