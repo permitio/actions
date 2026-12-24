@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -50,14 +50,14 @@ test('the commits of a pull request are scanned', (context) => {
   const { root, base, head, scan } = setUp(context);
   const range = { SCAN_BASE: base, SCAN_HEAD: head };
   assert.equal(scan({ log: SCANNED, status: 0 }, range).status, 0);
-  const args = execFileSync('cat', [join(root, 'gitleaks.args')], { encoding: 'utf8' });
+  const args = readFileSync(join(root, 'gitleaks.args'), 'utf8');
   assert.match(args, new RegExp(`--redact .*--pretty=medium ${base}\\.\\.${head}`, 'u'));
 });
 
 test('without a base, all commits are scanned', (context) => {
   const { root, scan } = setUp(context);
   assert.equal(scan({ log: SCANNED, status: 0 }, {}).status, 0);
-  assert.match(execFileSync('cat', [join(root, 'gitleaks.args')], { encoding: 'utf8' }), /--all /u);
+  assert.match(readFileSync(join(root, 'gitleaks.args'), 'utf8'), /--all /u);
 });
 
 test('a secret fails the scan', (context) => {

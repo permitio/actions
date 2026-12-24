@@ -129,7 +129,7 @@ describe('bun-audit', () => {
     const cases: readonly (readonly [string, string])[] = [
       ['', 'report is not JSON'],
       [`${TREE}${HEADER}`, 'report is not JSON'],
-      [report({}).replace('}', ''), 'report is not JSON'],
+      [`${HEADER}{`, 'report is not JSON'],
       ['[]', 'report is not an object'],
       ['{"error":"private"}', 'report has an error of the scanner'],
       ['{"private":{}}', 'report[0] is not a list'],
