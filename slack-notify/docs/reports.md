@@ -328,6 +328,7 @@ The action `docker/scout-action` writes the same file with `command: cves` and `
 }
 ```
 
+- Docker Scout needs a login to Docker Hub, such as the one of `docker/login-action`. It ends with 0 also when it finds something, unless you use `--exit-code`.
 - Always name the `step` or the `job`: the report does not say how many packages were read, so a clean one shows nothing about the scan.
 
 ### `zizmor`

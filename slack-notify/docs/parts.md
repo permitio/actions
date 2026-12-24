@@ -129,7 +129,7 @@ How many secrets of the git history still work, because TruffleHog could sign in
 | `locations`        |                           | The outcome of the step that posted `verified-secrets`, from an output of the job. A secret whose place was not posted is an alert |
 | `when-not-posted`  |                           | What to do when the places were not posted                                                                                         |
 
-A job that fails because of a verified secret still has a full result. Without one, the job has to pass.
+A job that fails because of a verified secret still has a full result. When there is none, the job has to pass.
 
 ```json
 {

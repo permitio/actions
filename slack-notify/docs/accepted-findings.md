@@ -22,17 +22,17 @@ Both take the same entries:
 ]
 ```
 
-| Key       | Default       |                                                                                                                    |
-| --------- | ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `id`      | required      | The advisory, by its ID or an alias                                                                                |
-| `until`   | required      | The last day on which the entry counts, in UTC, such as `2027-06-30`                                               |
-| `reason`  | required      | Why it is accepted. The message shows up to 400 characters                                                         |
-| `package` | every package | The only package that it is about                                                                                  |
-| `version` | every version | The only installed version that it is about                                                                        |
-| `report`  | every report  | The only report that it is about, by its name in `names` or `files`                                                |
-| `file`    |               | The file that has the entry, for the reader                                                                        |
-| `owner`   |               | Who renews it                                                                                                      |
-| `slack`   |               | The Slack ID of the owner. It pings them when the entry ends within 30 days, has ended or matches nothing any more |
+| Key       | Default       |                                                                                                                                     |
+| --------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `id`      | required      | The advisory, by its ID or an alias                                                                                                 |
+| `until`   | required      | The last day on which the entry counts, in UTC, such as `2027-06-30`                                                                |
+| `reason`  | required      | Why it is accepted. The message shows up to 400 characters                                                                          |
+| `package` | every package | The only package that it is about                                                                                                   |
+| `version` | every version | The only installed version that it is about                                                                                         |
+| `report`  | every report  | The only report that it is about, by its name in `names` or `files`                                                                 |
+| `file`    |               | The file that has the entry, for the reader                                                                                         |
+| `owner`   |               | Who renews it                                                                                                                       |
+| `slack`   |               | The Slack ID of the owner. It pings them when the entry ends within 30 days (or `warn-days`), has ended or matches nothing any more |
 
 An unknown key is an error. So is an entry without a last day: nothing is accepted for ever, and until it has one, the finding counts as an open one.
 

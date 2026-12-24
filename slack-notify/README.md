@@ -35,7 +35,7 @@ notify:
 1. Pick the [message](#messages) that says what you want to report. `notice` posts a text of your own. The others decide themselves whether there is something to post, so their job or step runs with `if: always()`.
 2. Make an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) for the channel, and save its URL as a secret of the repository.
 3. Copy the example of the message, and change its names. Without `if: always()` or `if: failure()`, GitHub skips a job after one in its `needs` that failed. The action itself needs no permission.
-4. Set `dry-run: true`, and start the workflow. Nothing is posted, and an error in the configuration fails the step. The output `payload` has the message as JSON, which a next step can print for you:
+4. Set `dry-run: true`, give the step `id: post`, and start the workflow. Nothing is posted, and an error in the configuration fails the step. The output `payload` has the message as JSON, which a next step can print for you:
 
    ```yaml
    - env:
@@ -60,7 +60,7 @@ notify:
 
 A message has one of three levels. An `alert` needs somebody to act, a `notice` is for information, and `ok` is a clean result.
 
-A quiet run is a clean one: a missing report, a job that was canceled or a count that is not a number is an alert, never "nothing found".
+A quiet run is a clean one: a missing report, a job that was canceled or a count that is not a number is an alert, never "nothing found". Only `verified-secrets` leaves that to the [message about the scan](docs/parts.md#trufflehog).
 
 ### Options of every message
 
