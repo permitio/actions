@@ -451,17 +451,10 @@ void test('The tables have the options of every message and of every part', () =
 });
 
 for (const message of Object.keys(MESSAGES)) {
-  void test(`The table of ${message} has its options`, async (context) => {
+  void test(`The table of ${message} has its options`, async () => {
+    const code: unknown = await import(`#slack-notify/messages/${message}`);
     const documented = namesIn(sectionOf(README, `\`${message}\``));
-    const options = Object.fromEntries(documented.map((name) => [name, null]));
-    const { lines } = await runAction(context, {
-      inputs: { message, config: JSON.stringify({ ...options, 'no-such-option': null }) },
-    });
-    assert.match(lines[0] ?? '', /config has unknown keys: no-such-option$/u);
-    // No message tells its options, so the names are those in its code.
-    const [keys] = groups(read(`slack-notify/src/messages/${message}.ts`), /KEYS = \[([^\]]+)\]/gu);
-    assert.ok(keys, 'The code has no list of its options');
-    assertSame(documented, groups(keys, /'([^']+)'/gu));
+    assertSame([...COMMON_KEYS, ...documented], new Shape(code, message).at('KEYS').texts());
   });
 }
 

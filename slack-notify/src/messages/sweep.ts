@@ -19,7 +19,7 @@ import { sentence } from '#slack-notify/sentence';
 import type { Shape } from '#slack-notify/shape';
 import { escapeMrkdwn, plural } from '#slack-notify/text';
 
-const KEYS = [
+export const KEYS = [
   ...COMMON_KEYS,
   'job',
   'exit-code',

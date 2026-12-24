@@ -15,7 +15,7 @@ import { fieldGroups, readParts, refusePublic } from '#slack-notify/part-fields'
 import { check } from '#slack-notify/parts/check';
 import { job } from '#slack-notify/parts/job';
 
-const KEYS = [
+export const KEYS = [
   ...COMMON_KEYS,
   'title',
   'post',

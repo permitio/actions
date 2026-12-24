@@ -12,7 +12,16 @@ import {
 import { formatHeader, withoutBold } from '#slack-notify/format';
 import { type BuildMessage, EMOJI } from '#slack-notify/message';
 
-const KEYS = [...COMMON_KEYS, 'level', 'emoji', 'title', 'text', 'fields', 'lists', 'closing'];
+export const KEYS = [
+  ...COMMON_KEYS,
+  'level',
+  'emoji',
+  'title',
+  'text',
+  'fields',
+  'lists',
+  'closing',
+];
 
 export const notice: BuildMessage = (config, { scope }) => {
   config.only(KEYS);

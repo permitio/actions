@@ -23,7 +23,7 @@ import { resultOfJob, type Scope } from '#slack-notify/scope';
 import type { Shape } from '#slack-notify/shape';
 import { codeSpan, escapeMrkdwn } from '#slack-notify/text';
 
-const KEYS = [
+export const KEYS = [
   ...COMMON_KEYS,
   'name',
   'registry',

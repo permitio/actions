@@ -26,7 +26,7 @@ import { openingOf } from '#slack-notify/scan/opening';
 import { summaryOf } from '#slack-notify/scan/summary';
 import type { Shape } from '#slack-notify/shape';
 
-const KEYS = [
+export const KEYS = [
   ...COMMON_KEYS,
   'title',
   'post',

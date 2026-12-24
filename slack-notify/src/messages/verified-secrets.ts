@@ -22,7 +22,15 @@ import { plain, type Scope } from '#slack-notify/scope';
 import { Shape } from '#slack-notify/shape';
 import { codeSpan, oneLine, plural } from '#slack-notify/text';
 
-const KEYS = [...COMMON_KEYS, 'file', 'format', 'count', 'new-file', 'when-new', 'when-not-posted'];
+export const KEYS = [
+  ...COMMON_KEYS,
+  'file',
+  'format',
+  'count',
+  'new-file',
+  'when-new',
+  'when-not-posted',
+];
 const MAX_PLACES = 20;
 const PLACE_MAX_CHARS = 300;
 const COMMIT_CHARS = 12;
