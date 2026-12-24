@@ -468,6 +468,25 @@ test('the words of an advisory job count only when no other job stopped', () => 
   assert.match(opening('skipped'), /\. A gate is down\. The run/u);
 });
 
+test('the words of a job that did not run count only when the version is out', () => {
+  const config = {
+    'publish-job': 'publish',
+    jobs: [
+      { job: 'gates', advisory: true, 'when-failed': 'A gate is down.' },
+      { job: 'publish', 'when-failed': 'It may be public.' },
+      { job: 'verify', 'when-failed': 'Install it by hand.' },
+    ],
+  };
+  const opening = (gates: JobResult, publish: JobResult, verify: JobResult) =>
+    post(config, { needs: { gates, publish, verify } }).opening[0] ?? '';
+  const verify = /verify did not run\. Install it by hand\. The run/u;
+  assert.match(opening('success', 'success', 'skipped'), verify);
+  assert.match(opening('skipped', 'success', 'skipped'), verify);
+  assert.match(opening('failure', 'success', 'skipped'), verify);
+  assert.match(opening('success', 'skipped', 'skipped'), /verify did not run\. The run/u);
+  assert.match(opening('success', 'failure', 'skipped'), /publish failed\. It may be public\. T/u);
+});
+
 test('a job that the configuration does not list cannot fail unseen', () => {
   const needs: Needs = { sign: 'failure', build: 'success' };
   const message = post({ jobs: ['build'] }, { needs });

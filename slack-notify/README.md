@@ -176,12 +176,12 @@ Announces a release when every job in `needs` passed, and otherwise says how far
 
 #### Options of a job of a release
 
-| Option        | Default  |                                                                      |
-| ------------- | -------- | -------------------------------------------------------------------- |
-| `job`         | required | The ID of the job                                                    |
-| `title`       | the ID   | Its name in the message                                              |
-| `advisory`    | `false`  | `true` when the job can fail without stopping the release            |
-| `when-failed` |          | What to do when it stopped the release, in place of the general text |
+| Option        | Default  |                                                                                                                 |
+| ------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `job`         | required | The ID of the job                                                                                               |
+| `title`       | the ID   | Its name in the message                                                                                         |
+| `advisory`    | `false`  | `true` when the job can fail without stopping the release                                                       |
+| `when-failed` |          | What to do when it stopped the release, or did not run after `publish-job` passed, in place of the general text |
 
 ```yaml
 announce:

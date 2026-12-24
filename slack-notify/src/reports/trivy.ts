@@ -161,16 +161,17 @@ function read(content: string, part: Shape): Report {
   if (targets.length === 0) {
     report.fail('has no result about packages, so nothing was scanned');
   }
+  const problems = [
+    ...targetProblems(part.maybe('targets'), targets),
+    ...packageProblems(part.maybe('packages'), targets),
+    ...reportProblems(results, targets),
+  ];
   return {
     findings: targets.flatMap((target) =>
       target.vulnerabilities.map((vulnerability) => readFinding(target, vulnerability)),
     ),
     scanned: scannedText(targets),
-    incomplete: [
-      ...targetProblems(part.maybe('targets'), targets),
-      ...packageProblems(part.maybe('packages'), targets),
-      ...reportProblems(results, targets),
-    ].join('; '),
+    incomplete: [...new Set(problems)].join('; '),
     notes: supportNotes(report),
   };
 }

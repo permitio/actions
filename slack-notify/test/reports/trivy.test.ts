@@ -275,6 +275,15 @@ describe('trivy packages', () => {
     );
   });
 
+  it('says once that a target of both options is missing', () => {
+    const options = { targets: { 'uv.lock': 'uv' }, packages: { 'uv.lock': ['demo'] } };
+    const { incomplete } = readReport('trivy', report({ ...UV, Target: 'old/uv.lock' }), options);
+    assert.equal(
+      incomplete,
+      'uv.lock was not scanned; report.Results[0] is a target that was not expected',
+    );
+  });
+
   it('looks at each target of a type', () => {
     const other = { ...PNPM, Target: 'docs/pnpm-lock.yaml', Packages: UV.Packages };
     assert.equal(
