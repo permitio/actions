@@ -349,23 +349,26 @@ test('a message that Slack refuses is replaced by one that says so', async (test
 });
 
 test('a long message that Slack refuses is posted with less of its lists', async (testContext) => {
-  const items = Array.from({ length: 20 }, (_, index) => `${index} ${'a'.repeat(1500)}`);
-  const config = JSON.stringify({ level: 'alert', text: 'a', lists: [{ title: 'l', items }] });
-  const { code, lines, posts, outputs } = await act(testContext, {
-    inputs: { config },
-    answers: [answer(400, 'msg_blocks_too_long'), answer(200, 'ok')],
-  });
-  assert.equal(code, 0);
-  assert.deepEqual(lines, [
-    '::warning title=Slack message shortened::Slack answered 400 (msg_blocks_too_long). ' +
-      'Slack refused the message itself, not the webhook. A shorter one was posted.',
-    'Posted the notice to Slack.',
-  ]);
-  const [long = assert.fail('no post'), short = assert.fail('no second post')] = posts;
-  assert.ok(JSON.stringify(long.blocks).length > 10_000);
-  assert.ok(JSON.stringify(short.blocks).length <= 10_000);
-  assert.match(shownText(short), /The rest is left out/u);
-  assert.deepEqual(outputs, { outcome: 'posted', level: 'alert', complete: 'true' });
+  // Of 7 items only the last one does not fit, and the note about it takes its place.
+  for (const length of [7, 20]) {
+    const items = Array.from({ length }, (_, index) => `${index} ${'a'.repeat(1500)}`);
+    const config = JSON.stringify({ level: 'alert', text: 'a', lists: [{ title: 'l', items }] });
+    const { code, lines, posts, outputs } = await act(testContext, {
+      inputs: { config },
+      answers: [answer(400, 'msg_blocks_too_long'), answer(200, 'ok')],
+    });
+    assert.equal(code, 0, `${length} items`);
+    assert.deepEqual(lines, [
+      '::warning title=Slack message shortened::Slack answered 400 (msg_blocks_too_long). ' +
+        'Slack refused the message itself, not the webhook. A shorter one was posted.',
+      'Posted the notice to Slack.',
+    ]);
+    const [long = assert.fail('no post'), short = assert.fail('no second post')] = posts;
+    assert.ok(JSON.stringify(long.blocks).length > 10_000);
+    assert.ok(JSON.stringify(short.blocks).length <= 10_000);
+    assert.match(shownText(short), /The rest is left out/u);
+    assert.deepEqual(outputs, { outcome: 'posted', level: 'alert', complete: 'true' });
+  }
 });
 
 test('when Slack is away the step fails with both errors', async (testContext) => {

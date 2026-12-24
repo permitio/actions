@@ -148,7 +148,8 @@ async function postOrShorten(runtime: Runtime, url: URL, { content }: Post): Pro
     await postToSlack(url, payload, runtime);
   } catch (error) {
     const shorter = compose(content, SHORT_CHARS);
-    if (!(error instanceof RefusedError) || shorter.blocks.length === payload.blocks.length) {
+    const isShort = JSON.stringify(shorter) === JSON.stringify(payload);
+    if (!(error instanceof RefusedError) || isShort) {
       throw error;
     }
     await postToSlack(url, shorter, runtime);
