@@ -14,6 +14,10 @@ updates:
         patterns: ['*']
   - package-ecosystem: pre-commit
     directory: /
+    ignore:
+      # Its repository also tags its libraries, such as varcon-core-v5.0.8. Remove this for typos 2.
+      - dependency-name: 'https://github.com/crate-ci/typos'
+        versions: ['>=2']
     schedule: { interval: weekly, day: monday }
     cooldown: { default-days: 7 }
     open-pull-requests-limit: 5
