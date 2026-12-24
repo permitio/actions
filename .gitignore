@@ -1,0 +1,12 @@
+# Local configuration and credentials
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Local files
+.DS_Store
+node_modules/

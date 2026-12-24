@@ -1,0 +1,171 @@
+name: Security
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  audit:
+    name: Audit the development tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - run: .github/scripts/install-pnpm.sh
+      # An advisory gives an exit code too, so the report tells whether the audit worked.
+      - run: |
+          pnpm audit --json >audit.json || echo "pnpm audit ended with exit code $?."
+          jq -e '.advisories | type == "object"' audit.json >/dev/null
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audit
+          path: audit.json
+          if-no-files-found: error
+          retention-days: 1
+
+  gitleaks:
+    name: Scan the history for secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      findings: ${{ steps.scan.outputs.findings }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: .github/scripts/install-scanner.sh gitleaks
+      - id: scan
+        run: .github/scripts/scan-history.sh
+
+  trufflehog:
+    name: Look for secrets that still work
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      verified: ${{ steps.scan.outputs.verified }}
+      locations: ${{ steps.locations.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: .github/scripts/install-scanner.sh trufflehog
+      - id: scan
+        run: .github/scripts/verify-secrets.sh
+        env:
+          LOCATIONS_FILE: locations.txt
+      - name: Post where the secrets are
+        id: locations
+        if: failure()
+        uses: $/slack-notify
+        with:
+          webhook-url: ${{ secrets.PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL }}
+          message: verified-secrets
+          steps: ${{ toJSON(steps) }}
+          config: |
+            {"file": "locations.txt", "count": "{steps.scan.outputs.verified}"}
+
+  notify:
+    name: Post the result to Slack
+    needs: [audit, gitleaks, trufflehog]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: download
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: audit
+          path: reports
+      - id: queue
+        continue-on-error: true
+        run: .github/scripts/dependabot-queue.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - id: post
+        if: always()
+        uses: $/slack-notify
+        with:
+          webhook-url: ${{ secrets.PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL }}
+          message: security-scan
+          needs: ${{ toJSON(needs) }}
+          steps: ${{ toJSON(steps) }}
+          job-summary: true
+          config: |
+            {
+              "title": "Weekly security scan",
+              "post": "manual",
+              "parts": [
+                {
+                  "type": "report",
+                  "format": "pnpm-audit",
+                  "title": "Development tools",
+                  "job": "audit",
+                  "step": "download",
+                  "file": "reports/audit.json"
+                },
+                {
+                  "type": "gitleaks",
+                  "title": "gitleaks (whole history)",
+                  "job": "gitleaks",
+                  "count": "{needs.gitleaks.outputs.findings}"
+                },
+                {
+                  "type": "trufflehog",
+                  "title": "TruffleHog (working secrets)",
+                  "job": "trufflehog",
+                  "count": "{needs.trufflehog.outputs.verified}",
+                  "locations": "{needs.trufflehog.outputs.locations}",
+                  "when-not-posted": "Run TruffleHog on a clone to see them."
+                },
+                {
+                  "type": "dependabot-queue",
+                  "title": "Dependabot queue",
+                  "step": "queue",
+                  "open": "{steps.queue.outputs.open}",
+                  "oldest-days": "{steps.queue.outputs.oldest-days}"
+                }
+              ]
+            }
+      # The action reports its own problems. This is for a run in which it did not start.
+      - name: Post that there is no result
+        if: always() && steps.post.outputs.outcome == ''
+        env:
+          WEBHOOK: ${{ secrets.PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          text=":rotating_light: $GITHUB_REPOSITORY: the weekly security scan has no result."
+          jq -n --arg text "$text <$RUN|View the run>" '{text: $text}' |
+            curl --fail --silent --show-error --proto '=https' --max-time 10 --retry 2 \
+              --header 'Content-Type: application/json' --data-binary @- \
+              --config <(printf 'url = "%s"\n' "$WEBHOOK") >/dev/null

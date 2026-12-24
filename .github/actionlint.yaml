@@ -1,0 +1,6 @@
+# actionlint 1.7.12 does not know `uses: $/<path>`, an action of the running commit (GitHub
+# changelog, 2026-07-30). It also does not check the inputs of such a step: workflow.test.ts does.
+paths:
+  .github/workflows/*.yml:
+    ignore:
+      - 'specifying action "\$/slack-notify" in invalid format because ref is missing'

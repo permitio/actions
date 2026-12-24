@@ -1,0 +1,28 @@
+{
+  "name": "permit-actions",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#scripts/*": "./.github/scripts/*.ts",
+    "#slack-notify/*": "./slack-notify/src/*.ts",
+    "#slack-notify-test/*": "./slack-notify/test/*.ts"
+  },
+  "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "test": "node --test '.github/scripts/**/*.test.ts' 'slack-notify/test/**/*.test.ts'",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@j178/prek": "0.6.1",
+    "@types/node": "24.19.5",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "26.15.0"
+  },
+  "packageManager": "pnpm@12.30.0"
+}
