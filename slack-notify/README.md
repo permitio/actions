@@ -9,7 +9,7 @@ notify:
   runs-on: ubuntu-24.04
   permissions: {}
   steps:
-    - uses: permitio/actions/slack-notify@<commit> # v1.0.0
+    - uses: permitio/actions/slack-notify@<commit> # v1.1.0
       with:
         webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
         message: notice
@@ -88,7 +88,7 @@ A text of your own: a deployment, a result of a script, a failure that no other 
 | `closing` |                   | A last paragraph                                                                                                                                                                                   |
 
 ```yaml
-- uses: permitio/actions/slack-notify@<commit> # v1.0.0
+- uses: permitio/actions/slack-notify@<commit> # v1.1.0
   if: always()
   with:
     webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -129,7 +129,7 @@ notify:
   runs-on: ubuntu-24.04
   permissions: {}
   steps:
-    - uses: permitio/actions/slack-notify@<commit> # v1.0.0
+    - uses: permitio/actions/slack-notify@<commit> # v1.1.0
       with:
         webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
         message: checks
@@ -193,7 +193,7 @@ announce:
   runs-on: ubuntu-24.04
   permissions: {}
   steps:
-    - uses: permitio/actions/slack-notify@<commit> # v1.0.0
+    - uses: permitio/actions/slack-notify@<commit> # v1.1.0
       with:
         webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
         message: release
@@ -229,7 +229,7 @@ The result of a job that deletes, or only lists, test environments that nobody c
 A sweep without its exit code, its counts or its mode is one that did not complete, which is an alert. The message names no environment. It points to the job summary, so the sweep has to list there what it found and deleted.
 
 ```yaml
-- uses: permitio/actions/slack-notify@<commit> # v1.0.0
+- uses: permitio/actions/slack-notify@<commit> # v1.1.0
   if: always()
   with:
     webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -290,7 +290,7 @@ notify:
       run: |
         gh pr list --repo "$GITHUB_REPOSITORY" --app dependabot --state open --limit 200 \
           --json number,title,url,createdAt >queue.json
-    - uses: permitio/actions/slack-notify@<commit> # v1.0.0
+    - uses: permitio/actions/slack-notify@<commit> # v1.1.0
       if: always()
       with:
         webhook-url: ${{ secrets.SECURITY_SLACK_WEBHOOK_URL }}
@@ -358,7 +358,7 @@ Where the secrets are that a scanner signed in with, so that somebody can revoke
       >"$RUNNER_TEMP/secrets.json"
     echo "verified=$(jq -s length "$RUNNER_TEMP/secrets.json")" >>"$GITHUB_OUTPUT"
 - if: always()
-  uses: permitio/actions/slack-notify@<commit> # v1.0.0
+  uses: permitio/actions/slack-notify@<commit> # v1.1.0
   with:
     webhook-url: ${{ secrets.SECURITY_SLACK_WEBHOOK_URL }}
     message: verified-secrets
@@ -472,7 +472,7 @@ It is only a notice in the log where GitHub gives no secrets:
 The action reports its own problems, but it cannot do that when it does not start, such as on a runner without its version of Node.js. For a message that somebody waits for, add a last step that needs nothing but the runner:
 
 ```yaml
-- uses: permitio/actions/slack-notify@<commit> # v1.0.0
+- uses: permitio/actions/slack-notify@<commit> # v1.1.0
   id: post
   if: always()
   with: …
