@@ -17,6 +17,7 @@ interface Job {
   readonly if?: string;
   readonly name: string;
   readonly needs?: readonly string[];
+  readonly outputs?: Readonly<Record<string, string>>;
   readonly permissions: Readonly<Record<string, string>>;
   readonly steps: readonly Step[];
   readonly 'timeout-minutes': number;
@@ -85,7 +86,7 @@ test('every input for an action of this repository exists', () => {
   }
 });
 
-test('the messages of this repository can be built when every job failed', () => {
+test('this repository tells Slack of each job that fails', () => {
   const main = join(FOLDER, '../../slack-notify/src/main.ts');
   const posts = jobs.flatMap(({ where, job }) =>
     job.steps
@@ -96,9 +97,13 @@ test('the messages of this repository can be built when every job failed', () =>
     posts.map(({ where }) => where),
     ['ci.yml: alert', 'security.yml: notify'],
   );
-  for (const { where, needs, options } of posts) {
+  const runs = posts.flatMap((post) => post.needs.map((failed) => ({ ...post, failed })));
+  for (const { where, needs, options, failed } of runs) {
     const inputs = { 'if-no-webhook': 'error', ...options, 'dry-run': true };
-    const results = needs.map((id) => [id, { result: 'failure', outputs: {} }]);
+    const results = needs.map((id) => [
+      id,
+      { result: id === failed ? 'failure' : 'success', outputs: {} },
+    ]);
     const { status, stdout } = spawnSync('node', [main], {
       encoding: 'utf8',
       env: {
@@ -119,7 +124,16 @@ test('the messages of this repository can be built when every job failed', () =>
       },
     });
     assert.equal(status, 0, `${where}: ${stdout}`);
+    assert.match(stdout, /^This is a dry run/mu, `${where}: ${failed}`);
   }
+});
+
+test('the message about the scan knows whether the places of the secrets were posted', () => {
+  const { trufflehog, notify } = read<Workflow>('security.yml').jobs;
+  const post = trufflehog?.steps.find(({ with: options }) => options?.['message'] !== undefined);
+  assert.equal(trufflehog?.outputs?.['locations'], `\${{ steps.${post?.id}.outcome }}`);
+  const config = notify?.steps.find(({ id }) => id === 'post')?.with?.['config'];
+  assert.match(String(config), /"locations": "\{needs\.trufflehog\.outputs\.locations\}"/u);
 });
 
 test('no checkout leaves a token behind', () => {

@@ -66,6 +66,7 @@ jobs:
       contents: read
     outputs:
       verified: ${{ steps.scan.outputs.verified }}
+      locations: ${{ steps.locations.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -77,6 +78,7 @@ jobs:
         env:
           LOCATIONS_FILE: locations.txt
       - name: Post where the secrets are
+        id: locations
         if: failure()
         uses: $/slack-notify
         with:
@@ -142,7 +144,9 @@ jobs:
                   "type": "trufflehog",
                   "title": "TruffleHog (working secrets)",
                   "job": "trufflehog",
-                  "count": "{needs.trufflehog.outputs.verified}"
+                  "count": "{needs.trufflehog.outputs.verified}",
+                  "locations": "{needs.trufflehog.outputs.locations}",
+                  "when-not-posted": "Run TruffleHog on a clone to see them."
                 },
                 {
                   "type": "dependabot-queue",

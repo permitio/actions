@@ -163,7 +163,6 @@ jobs:
           config: |
             {
               "title": "CI",
-              "jobs": ["hooks", "runtime", "action", "secrets", "dependencies"],
               "when-failed": "Do not release from `main` until this is fixed."
             }
       # The action reports its own problems. This is for a run in which it did not start.
