@@ -211,7 +211,8 @@ test('hostile text stays valid when it is cut at any length', () => {
     const cut = truncate(text, max);
     assert.ok(cut.length <= max);
     assert.doesNotThrow(() => checkSection(cut), `cut at ${max}`);
-    const code = cut.replaceAll(/<[^|>]*\|?|>/gu, '').split('`').length - 1;
+    // A backtick in the address of a link does not count.
+    const code = [...cut.matchAll(/<[^|>]*|`/gu)].filter(([found]) => found === '`').length;
     assert.equal(code % 2, 0, `an open code span at ${max}`);
   }
 });

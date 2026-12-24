@@ -132,9 +132,22 @@ jobs:
       - run: .github/scripts/install-pnpm.sh
       - run: pnpm audit --audit-level=moderate
 
+  dependency-review:
+    name: Review the changes of dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # A push has no base to compare with. The job still passes there, as the gate needs it to.
+      - if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
   gate:
     name: CI
-    needs: [hooks, runtime, action, secrets, dependencies]
+    needs: [hooks, runtime, action, secrets, dependencies, dependency-review]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -147,7 +160,7 @@ jobs:
 
   alert:
     name: Tell Slack that main is broken
-    needs: [hooks, runtime, action, secrets, dependencies, gate]
+    needs: [hooks, runtime, action, secrets, dependencies, dependency-review, gate]
     if: always() && github.event_name == 'push' && needs.gate.result != 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
