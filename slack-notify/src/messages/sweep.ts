@@ -84,8 +84,18 @@ function readMaxAge(scope: Scope, config: Shape): string {
   return `${value} ${Number(value) === 1 ? 'hour' : 'hours'}`;
 }
 
+/** Whether the counts are those of a sweep that passed: it deletes all that it found, or none. */
+function fit({ found, deleted, failed }: Counts, deletes: boolean): boolean {
+  return failed === 0 && deleted === (deletes ? found : 0);
+}
+
+function countsText({ found, deleted, failed }: Counts): string {
+  return `${found} found, ${deleted} deleted, ${failed} still there`;
+}
+
 /** Why the sweep has no result that can be used. */
-function whyIncomplete({ job, result, exitCode, counts }: Sweep, whyExit2: string): string {
+function whyIncomplete(state: Sweep, whyExit2: string): string {
+  const { job, result, exitCode, counts, deletes } = state;
   const how = `the ${escapeMrkdwn(job)} job ${ended(result)}`;
   if (exitCode === null) {
     return `${how}, and the sweep gave no result`;
@@ -99,12 +109,12 @@ function whyIncomplete({ job, result, exitCode, counts }: Sweep, whyExit2: strin
   if (counts === null) {
     return `the sweep gave no counts, and ${how}`;
   }
-  if (counts.failed > 0) {
-    return 'the sweep passed, but it counted environments that it could not delete';
+  if (result !== 'success') {
+    return `${how} after the sweep`;
   }
-  return result === 'success'
+  return deletes === null
     ? 'the sweep did not say whether it deletes or only lists'
-    : `${how} after the sweep`;
+    : `the sweep passed, but its counts do not fit: ${countsText(counts)}`;
 }
 
 interface Said {
@@ -116,14 +126,14 @@ interface Said {
   readonly complete: boolean;
 }
 
-function couldNotDelete({ found, deleted, failed }: Counts): Said {
+function couldNotDelete(counts: Counts): Said {
   return {
     level: 'alert',
     emoji: ':x:',
     header: 'Leftover scratch environments could not all be deleted',
     text:
-      `*${found} found, ${deleted} deleted, ${failed} still there.* The job summary says what ` +
-      'the API answered for each one that is still there.',
+      `*${countsText(counts)}.* The job summary says what the API answered for each one that is ` +
+      'still there.',
     complete: true,
   };
 }
@@ -189,8 +199,8 @@ function say(scope: Scope, config: Shape): Said {
   if (exitCode === 1 && counts !== null && counts.failed > 0) {
     return couldNotDelete(counts);
   }
-  const usable = result === 'success' && exitCode === 0 && counts?.failed === 0;
-  if (!usable || deletes === null) {
+  const isKnown = result === 'success' && exitCode === 0 && counts !== null && deletes !== null;
+  if (!isKnown || !fit(counts, deletes)) {
     const whyExit2 =
       optionalText(scope, config, 'why-exit-2') ??
       'the API key is not set or is a wrong one, or the environments could not be listed';

@@ -140,7 +140,17 @@ describe('sweep', () => {
       [
         { ...COULD_NOT, exit: '0' },
         'success',
-        'The sweep passed, but it counted environments that it could not delete.',
+        'The sweep passed, but its counts do not fit: 5 found, 3 deleted, 2 still there.',
+      ],
+      [
+        { ...CLEAN, found: '3', deleted: '1' },
+        'success',
+        'The sweep passed, but its counts do not fit: 3 found, 1 deleted, 0 still there.',
+      ],
+      [
+        { ...CLEAN, found: '3', deleted: '3', mode: 'list' },
+        'success',
+        'The sweep passed, but its counts do not fit: 3 found, 3 deleted, 0 still there.',
       ],
       [{ ...CLEAN, mode: '' }, 'success', 'The sweep did not say whether it deletes or only'],
       [CLEAN, 'failure', 'The sweep job failed after the sweep.'],
